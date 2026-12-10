@@ -233,13 +233,17 @@
     // time zone and hours (a=z, 5 Nov 2026) and, since 7 Nov 2026 (Phase 2), the family reply page (f), homework (hw),
     // the one-month review (rv), "add a Google email" (ge) and a family's tutoring times (avail).
     // The script checks the signed link and returns the whole page; its buttons talk to the same API.
+    // 9 Dec 2026: a tutor's Log a session (lg) and Report a problem (rp), with no Google sign-in, for tutors whose
+    // school Google account cannot open our Google Forms (tutorforms.gs in the script).
     var PAGES = {
       z:     ["zonePageForSite",         ["t", "k"]],
       f:     ["familyPageForSite",       ["d", "k", "ch"]],
       hw:    ["homeworkPageForSite",     ["d", "k"]],
       rv:    ["reviewPageForSite",       ["d", "k"]],
       ge:    ["googleEmailPageForSite",  ["d", "k"]],
-      avail: ["availabilityPageForSite", ["s", "k"]]
+      avail: ["availabilityPageForSite", ["s", "k"]],
+      lg:    ["tutorLogPageForSite",     ["t", "k", "p", "d"]],
+      rp:    ["tutorReportPageForSite",  ["t", "k", "p", "d", "w"]]
     };
     if (Object.prototype.hasOwnProperty.call(PAGES, a)) {
       var pold = APP + (/^\?[A-Za-z0-9_\-=&%.]*$/.test(q) ? q : "");
