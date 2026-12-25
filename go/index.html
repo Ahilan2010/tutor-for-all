@@ -42,6 +42,9 @@
   .stu .sw { color:#444; font-size:14px; margin:2px 0 6px; }
   .stu .sf { font-size:13px; color:#333; line-height:1.5; } .stu .sf span { color:#777; }
   .links a { display:inline-block; margin:4px 10px 4px 0; color:var(--navy); font-weight:bold; font-size:14px; }
+  .vid { border:1px solid rgba(21,41,79,.18); border-radius:6px; margin:0 0 10px; }
+  .vid summary { padding:12px 14px; cursor:pointer; font-weight:bold; color:var(--deep); font-size:15px; }
+  .vid iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#15294F; }
   .err { color:#9C0006; font-size:14px; }
   .ok { background:#D6EDD9; border-radius:4px; padding:14px 16px; font-size:14px; line-height:1.55; }
   .hide { display:none; }
@@ -78,8 +81,8 @@
     </div>
 
     <div id="lookup" class="hide">
-      <h1>Your volunteer hours</h1>
-      <p class="muted"><span id="lmsg"></span>Enter the email address you applied with. We will email you a private link to your hours.</p>
+      <h1>Tutor Home</h1>
+      <p class="muted"><span id="lmsg"></span>Your students, session links, training videos and volunteer hours in one place. Enter the email address you applied with and we will email you your private link.</p>
       <label for="em">Email address</label>
       <input id="em" type="email" autocomplete="email" placeholder="you@example.com">
       <button id="go" type="button">Email me my private link</button>
@@ -87,7 +90,7 @@
       <div id="sent" class="ok hide"></div>
     </div>
 
-    <div id="loading" class="hide"><p>Loading your hours...</p></div>
+    <div id="loading" class="hide"><p>Loading your Tutor Home...</p></div>
     <div id="loadErr" class="hide">
       <p class="err" id="loadErrText"></p>
       <button id="retry" type="button">Try again</button>
@@ -97,7 +100,12 @@
     <div id="result" class="hide">
       <h1 id="who"></h1>
       <p class="muted" id="school"></p>
-      <div class="card">
+      <div id="todoBox" class="hide"><h2>Sessions to log</h2><p class="muted">These are over and we have no log yet. Log each one within 3 days, or tell us what happened. If it did not happen, a make-up within 7 days saves the week.</p><div id="todo" class="links"></div></div>
+      <div id="linksBox" class="hide"><h2>Your students</h2><div id="links" class="links"></div></div>
+      <div id="toolsBox" class="hide"><h2>Your tools</h2><div id="tools" class="links"></div></div>
+      <div id="videosBox" class="hide"><h2>Training videos</h2><p class="muted">Watch these again any time you are unsure how something works.</p><div id="videos"></div></div>
+      <h2>Your volunteer hours</h2>
+      <div class="card" style="margin-top:0;">
         <div class="big"><span id="total"></span></div>
         <table>
           <tr><td>Tutoring sessions</td><td class="r" id="sess"></td></tr>
@@ -109,7 +117,6 @@
         </table>
       </div>
       <p class="muted">Hours are self-logged after each session with a screenshot of the call, then checked against the scheduled pairing before they are counted. A session you logged in the last day or two may not be counted yet.</p>
-      <div id="linksBox" class="hide"><h2>Your students</h2><div id="links" class="links"></div></div>
       <p id="progress" class="note hide"></p>
 
       <div id="menu">
@@ -291,6 +298,42 @@
     el("go").addEventListener("click", go);
     el("em").addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
 
+    // ---- Tutor Home (25 Dec 2026): sessions to log, tools, training videos. d.home comes from afterclass.gs;
+    // without it (an older script) these parts stay hidden and the page is the hours page as before. ----
+    var VIDEOS = {"en": {"safety": "10VS4qkMPcjAe2pdbST7vflemgnHlh5Rr", "tech": "1dGqqsLaJvUOdHRyL5UHOYYMyDu9mIv4u"}, "es": {"safety": "191HFsvbzLdbPvkNvOB3Lih1Zk6qsI2eT", "tech": "1595IPPBkgkEEUZ_Rc4LPA3-VvpJoi3BY"}, "fr": {"safety": "163FGFSKLK5XoU67sbkjOXmLCV1zWEY2e", "tech": "1qFEH7qW5dEUOYWtP0rmJMOaHg3epsolB"}, "pt": {"safety": "1GdI9few4_ZDy6MabJ2KcUHapI12GYSTH", "tech": "19YBrcHt9V1cvM908RUsaaTVTLy1qUf6n"}, "ar": {"safety": "1Eje5UGsDYN8TFbrSen8v7MZJn54v3tL3", "tech": "1ZMocJycmTELEcPYgs6d3PXYgt_pN5PwE"}, "hi": {"safety": "19YDw8RoO0JOAKaWJpe2-4ka5H3VxQTeM", "tech": "10v3zfye1qLVW9yhJ4pqCiADH0h5fMXzL"}, "id": {"safety": "1LrlVbRArkoyClHYGBr_BHinIuVXPI8Kf", "tech": "11sGrCyeGHHtmLg939D-Lu_sZT1gksU4g"}, "vi": {"safety": "1tA6Ip09iBgYEu31AiamLSfzxfgmwvHq2", "tech": "1rmE5xArZu5esYpj8DPQ1TlWMe8zM7V78"}, "sw": {"safety": "1QKMX6lelR2ESHJMsYijur6X-UlZZXi0s", "tech": "1ajmQVJzaofGYlZCZ3INGuzI7syNHr7eU"}};
+    function addLinks(box, list) {
+      list.forEach(function (p) {
+        if (!p[1] || !/^https:\/\//.test(p[1])) return;
+        var l = document.createElement("a"); l.href = p[1]; l.textContent = p[0]; l.target = "_blank"; l.rel = "noopener"; box.appendChild(l);
+      });
+    }
+    function renderHome(h) {
+      ["todoBox", "toolsBox", "videosBox"].forEach(hide_);
+      ["todo", "tools", "videos"].forEach(function (id) { el(id).textContent = ""; });
+      if (!h) return;
+      (h.todo || []).forEach(function (x) {
+        var box = document.createElement("div"); box.className = "stu";
+        var b = document.createElement("div"); b.className = "sn"; b.textContent = x.student; box.appendChild(b);
+        var w = document.createElement("div"); w.className = "sw"; w.textContent = x.day; box.appendChild(w);
+        var line = document.createElement("div"); addLinks(line, [["Log it", x.log], ["It didn't happen", x.report]]); box.appendChild(line);
+        el("todo").appendChild(box); show_("todoBox");
+      });
+      addLinks(el("tools"), [["Open my TFA Board", h.board], ["Change my free times", h.times]]);
+      if (el("tools").firstChild) show_("toolsBox");
+      var v = VIDEOS[h.lang] || VIDEOS.en;
+      [["Keeping children safe (2 min)", v.safety], ["How everything works (8 min)", v.tech]].forEach(function (p) {
+        var d = document.createElement("details"); d.className = "vid";
+        var s = document.createElement("summary"); s.textContent = p[0]; d.appendChild(s);
+        d.addEventListener("toggle", function () {   // the video loads only when opened
+          if (!d.open || d.querySelector("iframe")) return;
+          var f = document.createElement("iframe"); f.title = p[0]; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+          f.src = "https://drive.google.com/file/d/" + p[1] + "/preview"; d.appendChild(f);
+        });
+        el("videos").appendChild(d);
+      });
+      show_("videosBox");
+    }
+
     // ---- load the hours ----
     function load() {
       hide_("lookup"); hide_("loadErr"); show_("loading");
@@ -352,6 +395,7 @@
         });
         show_("linksBox");
       }
+      renderHome(d.home);
       showOffer(d.offer || {});
       var waiting = [];
       if (d.openLetter) waiting.push("a verification letter");
