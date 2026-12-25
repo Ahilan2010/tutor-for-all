@@ -181,6 +181,8 @@
 <p class="eyebrow">Đã nhận yêu cầu</p>
 <h3>Cảm ơn bạn! Chúng tôi đã nhận được.</h3>
 <p>Vui lòng kiểm tra hộp thư đến VÀ cả thư mục thư rác hoặc quảng cáo trong vài phút tới để tìm email từ <a href="mailto:tutorforallnonprofit@gmail.com">tutorforallnonprofit@gmail.com</a>, rồi trả lời “Got it”. Việc này giúp các email sau của chúng tôi không bị vào thư rác. Chúng tôi trả lời trong 3 đến 5 ngày học.</p>
+<p><strong>Bạn có con khác đang học từ mẫu giáo đến lớp 5 không?</strong> Hãy gửi một mẫu đơn cho mỗi trẻ. Chúng tôi giữ lại thông tin của bạn, nên bạn chỉ cần điền thông tin của trẻ mới.</p>
+<p><button class="btn" onclick="addAnotherChild()" type="button">Đăng ký cho con khác</button></p>
 </div>
 <div class="form-card" id="requestFormCard">
 <div class="form-card-title">Đăng ký dạy kèm miễn phí</div>
@@ -823,6 +825,7 @@
 </label>
 </div>
 <button class="form-submit-btn" type="submit">Đăng ký dạy kèm miễn phí</button>
+<p hidden="" id="missingMsg" role="alert" style="margin-top:14px;padding:12px 14px;border-radius:4px;background:#F4D4D4;color:#5c1a1a;"></p>
 </form>
 </div>
 </div>
@@ -926,6 +929,7 @@
   "needSlot": "Vui lòng chọn ít nhất một khung giờ rảnh.",
   "needSignature": "Vui lòng gõ họ tên đầy đủ của bạn làm chữ ký điện tử trước khi gửi.",
   "needAccuracy": "Vui lòng đánh dấu ô xác nhận thông tin chính xác trước khi gửi.",
+  "missing": "Chưa gửi được. Vui lòng trả lời:",
   "submitting": "Đang gửi...",
   "submitLabel": "Đăng ký dạy kèm miễn phí",
   "submitError": "Có lỗi khi gửi mẫu. Vui lòng gửi email trực tiếp cho chúng tôi tại tutorforallnonprofit@gmail.com và chúng tôi sẽ đăng ký cho con bạn ngay!"
@@ -991,12 +995,48 @@
 
     TFA.setupForm(document.getElementById('requestForm'));
 
+    // Names the questions that still need an answer, in words, next to the button.
+    function showMissing(form) {
+        const box = document.getElementById('missingMsg');
+        const names = [];
+        Array.prototype.forEach.call(form.elements, function (el) {
+            if (!el.willValidate || el.checkValidity()) return;
+            const group = el.closest('.form-group');
+            const label = group && (group.querySelector('.form-label') || group.querySelector('.consent span'));
+            let text = label ? label.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim() : '';
+            if (text.length > 70) text = text.slice(0, 67) + '...';
+            if (text && names.indexOf(text) === -1) names.push(text);
+        });
+        box.textContent = names.length ? TFA.t('missing') + ' ' + names.slice(0, 5).join(' · ') + (names.length > 5 ? ' · +' + (names.length - 5) : '') : '';
+        box.hidden = !names.length;
+    }
+
+    // From the thank-you message: the same parent, a new child. The parent's answers stay; the child's are cleared.
+    function addAnotherChild() {
+        const form = document.getElementById('requestForm');
+        ['student_first_name', 'student_school', 'grade_level', 'specific_needs', 'student_gender', 'additional_context', 'electronic_signature'].forEach(function (n) {
+            const el = form.elements[n];
+            if (el) el.value = '';
+        });
+        form.querySelectorAll('input[name="subjects_needed"], input[name="is_esl"], input[name="accuracy_confirmed"]').forEach(function (el) { el.checked = false; });
+        const btn = form.querySelector('.form-submit-btn');
+        btn.textContent = TFA.t('submitLabel');
+        btn.disabled = false;
+        document.getElementById('missingMsg').hidden = true;
+        document.getElementById('successMsg').style.display = 'none';
+        const card = document.getElementById('requestFormCard');
+        card.style.display = '';
+        window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 120 });
+        document.getElementById('studentFirst').focus({ preventScroll: true });
+    }
+
     async function handleRequestSubmit(e) {
         e.preventDefault();
         const form = e.target;
         const submitBtn = form.querySelector('.form-submit-btn');
 
         // Validate all required fields (inputs, selects, textareas, radios)
+        showMissing(form);
         if (!form.checkValidity()) {
             form.reportValidity();
             return;

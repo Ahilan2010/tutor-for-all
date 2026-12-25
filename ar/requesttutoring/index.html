@@ -179,6 +179,8 @@
 <p class="eyebrow">وصل طلبك</p>
 <h3>شكرًا لك! وصلنا طلبك.</h3>
 <p>يرجى فحص بريدك الوارد ومجلد الرسائل غير المرغوب فيها (سبام) أو مجلد الترويجات بحثًا عن رسالة من <a href="mailto:tutorforallnonprofit@gmail.com">tutorforallnonprofit@gmail.com</a> خلال دقائق، ثم ردّ عليها بكلمة «وصلتني». هذا يمنع وصول رسائلنا القادمة إلى مجلد السبام. نرد خلال 3 إلى 5 أيام دراسية.</p>
+<p><strong>هل لديك طفل آخر بين الروضة والصف الخامس؟</strong> أرسل نموذجًا لكل طفل. نحتفظ ببياناتك، فلا تملأ إلا بيانات الطفل الجديد.</p>
+<p><button class="btn" onclick="addAnotherChild()" type="button">تسجيل طفل آخر</button></p>
 </div>
 <div class="form-card" id="requestFormCard">
 <div class="form-card-title">اطلب دروسًا مجانية</div>
@@ -820,6 +822,7 @@
 </label>
 </div>
 <button class="form-submit-btn" type="submit">اطلب دروسًا مجانية</button>
+<p hidden="" id="missingMsg" role="alert" style="margin-top:14px;padding:12px 14px;border-radius:4px;background:#F4D4D4;color:#5c1a1a;"></p>
 </form>
 </div>
 </div>
@@ -923,6 +926,7 @@
   "needSlot": "يرجى اختيار موعد واحد على الأقل متاح.",
   "needSignature": "يرجى كتابة اسمك الكامل كتوقيع إلكتروني قبل الإرسال.",
   "needAccuracy": "يرجى تحديد خانة تأكيد صحة المعلومات قبل الإرسال.",
+  "missing": "لم يُرسَل بعد. يرجى الإجابة عن:",
   "submitting": "جارٍ الإرسال...",
   "submitLabel": "اطلب دروسًا مجانية",
   "submitError": "حدثت مشكلة في إرسال النموذج. يرجى مراسلتنا مباشرة على tutorforallnonprofit@gmail.com وسنسجّل طفلك فورًا!"
@@ -988,12 +992,48 @@
 
     TFA.setupForm(document.getElementById('requestForm'));
 
+    // Names the questions that still need an answer, in words, next to the button.
+    function showMissing(form) {
+        const box = document.getElementById('missingMsg');
+        const names = [];
+        Array.prototype.forEach.call(form.elements, function (el) {
+            if (!el.willValidate || el.checkValidity()) return;
+            const group = el.closest('.form-group');
+            const label = group && (group.querySelector('.form-label') || group.querySelector('.consent span'));
+            let text = label ? label.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim() : '';
+            if (text.length > 70) text = text.slice(0, 67) + '...';
+            if (text && names.indexOf(text) === -1) names.push(text);
+        });
+        box.textContent = names.length ? TFA.t('missing') + ' ' + names.slice(0, 5).join(' · ') + (names.length > 5 ? ' · +' + (names.length - 5) : '') : '';
+        box.hidden = !names.length;
+    }
+
+    // From the thank-you message: the same parent, a new child. The parent's answers stay; the child's are cleared.
+    function addAnotherChild() {
+        const form = document.getElementById('requestForm');
+        ['student_first_name', 'student_school', 'grade_level', 'specific_needs', 'student_gender', 'additional_context', 'electronic_signature'].forEach(function (n) {
+            const el = form.elements[n];
+            if (el) el.value = '';
+        });
+        form.querySelectorAll('input[name="subjects_needed"], input[name="is_esl"], input[name="accuracy_confirmed"]').forEach(function (el) { el.checked = false; });
+        const btn = form.querySelector('.form-submit-btn');
+        btn.textContent = TFA.t('submitLabel');
+        btn.disabled = false;
+        document.getElementById('missingMsg').hidden = true;
+        document.getElementById('successMsg').style.display = 'none';
+        const card = document.getElementById('requestFormCard');
+        card.style.display = '';
+        window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 120 });
+        document.getElementById('studentFirst').focus({ preventScroll: true });
+    }
+
     async function handleRequestSubmit(e) {
         e.preventDefault();
         const form = e.target;
         const submitBtn = form.querySelector('.form-submit-btn');
 
         // Validate all required fields (inputs, selects, textareas, radios)
+        showMissing(form);
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
