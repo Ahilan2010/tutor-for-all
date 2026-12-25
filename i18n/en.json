@@ -321,6 +321,12 @@
 "becomeatutor/"
 ]
 },
+"0a13e80db0": {
+"en": "Holiday weeks.",
+"pages": [
+"families/"
+]
+},
 "0a19b7e26b": {
 "en": "Calls",
 "pages": [
@@ -851,6 +857,12 @@
 "home"
 ]
 },
+"192862e47f": {
+"en": "Ask your tutor for another time within 7 days. A session that is made up does not count as a missed week.",
+"pages": [
+"families/"
+]
+},
 "197768d372": {
 "en": "<1>2% of the way there</1><2>Every dollar counts at this stage</2>",
 "pages": [
@@ -1244,6 +1256,12 @@
 "free-online-tutoring/"
 ]
 },
+"2483017a1b": {
+"en": "Tutoring is weekly. Excused or not, a week with no session counts as a missed week unless you make it up within 7 days. Two missed weeks in any eight are fine. After a third, your student is matched with another tutor.",
+"pages": [
+"onboarding/"
+]
+},
 "248542b9b2": {
 "en": "Funds books, workbooks and printing, the learning tools tutors use in sessions, and the outreach that helps families find us.",
 "pages": [
@@ -1391,12 +1409,6 @@
 "en": "Tutor application",
 "pages": [
 "becomeatutor/"
-]
-},
-"284d0e465f": {
-"en": "If your child misses <1>2 sessions in a row</1> without cancelling, we email you. If we don’t hear back within 2 days, your spot goes to the next family on our waitlist.",
-"pages": [
-"families/"
 ]
 },
 "28614356c1": {
@@ -1568,12 +1580,6 @@
 "en": "Didn't see your question above? Send it here and a real person on our student team will reply by email. Fields marked <1>*</1> are required.",
 "pages": [
 "faq/"
-]
-},
-"2d6cc61769": {
-"en": "<1>I need to miss an upcoming session:</1> you cannot come to a session. Tell us at least 24 hours ahead.",
-"pages": [
-"volunteerlog/"
 ]
 },
 "2d799e7299": {
@@ -2590,6 +2596,12 @@
 "home"
 ]
 },
+"4b642d0836": {
+"en": "This rule counts sessions from Monday, January 4, 2027.",
+"pages": [
+"families/"
+]
+},
 "4bdacea16f": {
 "en": "What books and supplies do you accept?",
 "pages": [
@@ -2676,12 +2688,6 @@
 "safety/",
 "volunteer-hours-online/",
 "volunteerlog/"
-]
-},
-"4db921166d": {
-"en": "Why: our tutors are student volunteers who set this time aside for your child, and many families are still waiting for a tutor. Cancelling ahead keeps it fair for everyone.",
-"pages": [
-"families/"
 ]
 },
 "4de3117f61": {
@@ -2858,6 +2864,12 @@
 "en": "Sum up in one sentence, give a small challenge for next time, and end on something positive.",
 "pages": [
 "onboarding/"
+]
+},
+"530882fc62": {
+"en": "A planned break of 2 weeks or more. Reply to any of our emails and we will pause tutoring until you are back.",
+"pages": [
+"families/"
 ]
 },
 "530e678b31": {
@@ -3073,16 +3085,16 @@
 "faq/"
 ]
 },
+"59dcc965a3": {
+"en": "Make it up",
+"pages": [
+"families/"
+]
+},
 "59dcd4e6f5": {
 "en": "The student attends and finishes their first session with their assigned tutor.",
 "pages": [
 "volunteerlog/"
-]
-},
-"5a1fc4ff8a": {
-"en": "Your tutor gets an email right away, and a reminder the day before. A session you cancel does not count against you. Changed your mind? Tap <1>Undo</1>, up to 24 hours before.",
-"pages": [
-"families/"
 ]
 },
 "5a967fa373": {
@@ -3341,6 +3353,12 @@
 "en": "<1>05</1> Apply",
 "pages": [
 "becomeatutor/"
+]
+},
+"620ef842e7": {
+"en": "If your child misses <1>2 sessions in a row</1> without cancelling, we email you right away. If we don’t hear back within 2 days, your spot goes to the next family.",
+"pages": [
+"families/"
 ]
 },
 "62202c1f49": {
@@ -3969,6 +3987,12 @@
 "requesttutoring/"
 ]
 },
+"6fba6a6ff7": {
+"en": "A session you make up within 7 days. Ask your tutor for another time.",
+"pages": [
+"families/"
+]
+},
 "7028570dd1": {
 "en": "Impact so far",
 "pages": [
@@ -4133,6 +4157,12 @@
 "en": "<1> <2>Books Between Kids</2> <3>Around 500 books donated</3> </1> <4> <5>Kindred Stories</5> <6>Financial supporter · book campaign partner</6> </4> <7> <8>The Book Readers Venue</8> <9>Financial supporter</9> </7>",
 "pages": [
 "about/"
+]
+},
+"758f4c470c": {
+"en": "Open your <1>My sessions</1> page from any reminder email and tap Cancel, at least 2 hours before the session starts. You can cancel any session in the next 8 weeks, and undo it up to 24 hours before. Your tutor is told right away. Tutoring is weekly, so ask your tutor for another time within 7 days: a session that is made up does not count as a missed week. The first missed week is a final warning; after a 2nd in any 8 weeks, the spot goes to the next family on our waitlist. To change your regular day or take a break of a few weeks, reply to any of our emails. <2>How cancelling works</2>.",
+"pages": [
+"faq/"
 ]
 },
 "75a2414428": {
@@ -4317,6 +4347,12 @@
 "en": "What a math session looks like",
 "pages": [
 "free-math-tutor/"
+]
+},
+"7b590ee126": {
+"en": "We email you after the first missed week, and again 2 days before a spot is given away, so you can tell us if something is not right. A child who loses the spot for missed weeks is taken off our list. If something serious happened, email us and a person will read it.",
+"pages": [
+"families/"
 ]
 },
 "7b5b87a88e": {
@@ -4891,6 +4927,12 @@
 "en": "Progress you can see",
 "pages": [
 "home"
+]
+},
+"8ac1217d51": {
+"en": "A week with no session is a <1>missed week</1>, whether it was cancelled or your child did not join. Your child needs <2>one session every week</2>. The first missed week is a final warning. After a 2nd in any 8 weeks, your spot goes to the next family on our waitlist.",
+"pages": [
+"families/"
 ]
 },
 "8adee49a0a": {
@@ -5663,6 +5705,12 @@
 "privacy/"
 ]
 },
+"9d58d058f5": {
+"en": "A week your tutor could not make.",
+"pages": [
+"families/"
+]
+},
 "9d8d3225f6": {
 "en": "Which languages do you work in?",
 "pages": [
@@ -5918,6 +5966,12 @@
 "onboarding/"
 ]
 },
+"a63a5d9902": {
+"en": "<1>I need to miss an upcoming session:</1> you cannot come to a session. Tell us at least 24 hours ahead, then make it up within 7 days if you can: a week with no session counts as a missed week.",
+"pages": [
+"volunteerlog/"
+]
+},
 "a66462b760": {
 "en": "<1>07</1> Contact",
 "pages": [
@@ -6078,12 +6132,6 @@
 "en": "<1>02</1> For parents & guardians",
 "pages": [
 "faq/"
-]
-},
-"a9f5ff389c": {
-"en": "If 3 sessions in a row are cancelled, we email to check that tutoring still works for you. Nothing ends without asking you first.",
-"pages": [
-"families/"
 ]
 },
 "aa0142af77": {
@@ -6647,12 +6695,6 @@
 "volunteer-hours-online/"
 ]
 },
-"b8bad8903f": {
-"en": "You can ask to come back at any time, and we will put your child back on the waitlist.",
-"pages": [
-"families/"
-]
-},
 "b8e79c862e": {
 "en": "Myanmar (MMT) – +6:30",
 "pages": [
@@ -6848,6 +6890,12 @@
 "en": "<1>Built around your child.</1> Tell us what they're struggling with on the sign-up form, and the tutor starts there.",
 "pages": [
 "home"
+]
+},
+"be6649d0b2": {
+"en": "<1>What does not count as a missed week:</1>",
+"pages": [
+"families/"
 ]
 },
 "be84597e73": {
@@ -7375,6 +7423,12 @@
 "becomeatutor/"
 ]
 },
+"d07476bbee": {
+"en": "Why: our tutors are student volunteers who set this time aside for your child, and many families are still waiting for a tutor. A session every week is what helps your child most.",
+"pages": [
+"families/"
+]
+},
 "d095687655": {
 "en": "Submit the form within 3 days of every tutoring session, and after any other qualifying activity. The Tutor-For-All team verifies each entry, and your hours can be used for NHS, scholarships and college applications.",
 "pages": [
@@ -7541,6 +7595,12 @@
 "families/"
 ]
 },
+"d436f00444": {
+"en": "Tutoring happens every week",
+"pages": [
+"families/"
+]
+},
 "d455a87fe9": {
 "en": "Can’t make it?",
 "pages": [
@@ -7557,12 +7617,6 @@
 "en": "Your child avoids reading or says it is boring.",
 "pages": [
 "free-reading-tutor/"
-]
-},
-"d48374953d": {
-"en": "Two missed sessions in a row",
-"pages": [
-"families/"
 ]
 },
 "d4925350e7": {
@@ -8095,6 +8149,12 @@
 "onboarding/"
 ]
 },
+"e7df56ec86": {
+"en": "Your tutor gets an email right away, and a reminder the day before. Changed your mind? Tap <1>Undo</1>, up to 24 hours before.",
+"pages": [
+"families/"
+]
+},
 "e7f7124336": {
 "en": "Do I need to pay for books or materials?",
 "pages": [
@@ -8544,12 +8604,6 @@
 "pages": [
 "becomeatutor/",
 "requesttutoring/"
-]
-},
-"f29a2692de": {
-"en": "Open your <1>My sessions</1> page from any reminder email and tap Cancel, at least 2 hours before the session starts. You can cancel any session in the next 8 weeks, and undo it up to 24 hours before. Your tutor is told right away, and it does not count against you. To move a session or take a break for a few weeks, reply to any of our emails. <2>How cancelling works</2>.",
-"pages": [
-"faq/"
 ]
 },
 "f2d0253425": {
