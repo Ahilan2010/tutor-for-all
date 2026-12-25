@@ -1870,6 +1870,12 @@
 "becomeatutor/"
 ]
 },
+"36dc29ee6c": {
+"en": "Sign up another child",
+"pages": [
+"requesttutoring/"
+]
+},
 "36dc328d70": {
 "en": "K–2 (Kindergarten–2nd Grade)",
 "pages": [
@@ -2606,6 +2612,12 @@
 "en": "What books and supplies do you accept?",
 "pages": [
 "faq/"
+]
+},
+"4c12ab979f": {
+"en": "Not sent yet. Please answer:",
+"pages": [
+"requesttutoring/"
 ]
 },
 "4c28fae97d": {
@@ -7278,6 +7290,12 @@
 "en": "US – Alaska (AKT)",
 "pages": [
 "becomeatutor/",
+"requesttutoring/"
+]
+},
+"cc7601abcf": {
+"en": "<1>Do you have another child in kindergarten to 5th grade?</1> Send one form for each child. We keep your details, so you only fill in the new child's.",
+"pages": [
 "requesttutoring/"
 ]
 },
