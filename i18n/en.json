@@ -2497,12 +2497,6 @@
 "free-reading-tutor/"
 ]
 },
-"49eadac6f0": {
-"en": "We email you after the 2nd missed week, and again 2 days before a spot is given away, so you can always tell us if something is not right. You can ask to come back at any time, and we will put your child back on the waitlist.",
-"pages": [
-"families/"
-]
-},
 "49f8bf7e8c": {
 "en": "<1>Google</1> runs our forms, spreadsheets, email, calendar, video calls, translation and website statistics.",
 "pages": [
@@ -4165,6 +4159,12 @@
 "about/"
 ]
 },
+"758f4c470c": {
+"en": "Open your <1>My sessions</1> page from any reminder email and tap Cancel, at least 2 hours before the session starts. You can cancel any session in the next 8 weeks, and undo it up to 24 hours before. Your tutor is told right away. Tutoring is weekly, so ask your tutor for another time within 7 days: a session that is made up does not count as a missed week. The first missed week is a final warning; after a 2nd in any 8 weeks, the spot goes to the next family on our waitlist. To change your regular day or take a break of a few weeks, reply to any of our emails. <2>How cancelling works</2>.",
+"pages": [
+"faq/"
+]
+},
 "75a2414428": {
 "en": "Ambitious for a student-run team. Your support decides how close we get.",
 "pages": [
@@ -4347,6 +4347,12 @@
 "en": "What a math session looks like",
 "pages": [
 "free-math-tutor/"
+]
+},
+"7b590ee126": {
+"en": "We email you after the first missed week, and again 2 days before a spot is given away, so you can tell us if something is not right. A child who loses the spot for missed weeks is taken off our list. If something serious happened, email us and a person will read it.",
+"pages": [
+"families/"
 ]
 },
 "7b5b87a88e": {
@@ -4921,6 +4927,12 @@
 "en": "Progress you can see",
 "pages": [
 "home"
+]
+},
+"8ac1217d51": {
+"en": "A week with no session is a <1>missed week</1>, whether it was cancelled or your child did not join. Your child needs <2>one session every week</2>. The first missed week is a final warning. After a 2nd in any 8 weeks, your spot goes to the next family on our waitlist.",
+"pages": [
+"families/"
 ]
 },
 "8adee49a0a": {
@@ -5691,6 +5703,12 @@
 "en": "A parent or legal guardian fills in the family form. We do not ask children to give us information or create accounts with us. If you think a child has given us information without a parent’s knowledge, tell us and we will remove it.",
 "pages": [
 "privacy/"
+]
+},
+"9d58d058f5": {
+"en": "A week your tutor could not make.",
+"pages": [
+"families/"
 ]
 },
 "9d8d3225f6": {
@@ -6598,12 +6616,6 @@
 "en": "Academic Qualifications",
 "pages": [
 "becomeatutor/"
-]
-},
-"b6c5fa6970": {
-"en": "A week with no session is a <1>missed week</1>, whether it was cancelled or your child did not join. Missed weeks happen: <2>2 in any 8 weeks are fine</2>. After a 3rd, your spot goes to the next family on our waitlist.",
-"pages": [
-"families/"
 ]
 },
 "b6d07968cb": {
@@ -8583,12 +8595,6 @@
 },
 "f1f9008a5c": {
 "en": "Which subjects do you teach?",
-"pages": [
-"faq/"
-]
-},
-"f22c111ab2": {
-"en": "Open your <1>My sessions</1> page from any reminder email and tap Cancel, at least 2 hours before the session starts. You can cancel any session in the next 8 weeks, and undo it up to 24 hours before. Your tutor is told right away. Tutoring is weekly, so ask your tutor for another time within 7 days: a session that is made up does not count as a missed week. 2 missed weeks in any 8 are fine; after a 3rd, the spot goes to the next family on our waitlist. To change your regular day or take a break of a few weeks, reply to any of our emails. <2>How cancelling works</2>.",
 "pages": [
 "faq/"
 ]

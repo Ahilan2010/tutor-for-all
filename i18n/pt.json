@@ -1342,8 +1342,6 @@
 "3b57afe46d": "Se escolher um, procuramos primeiro um tutor desse gênero. Se nenhum estiver disponível, podemos sugerir outro tutor, e você sempre pode recusar.",
 "7f53e5f9ad": "Fazemos a combinação por série, matérias, idioma e os horários em que ambos estão disponíveis. Famílias fora dos EUA recebem primeiro um tutor do próprio país que fale o seu idioma. Você também pode pedir um tutor homem ou mulher: procuramos primeiro, mas não é obrigatório. Um idioma menos comum pode significar uma espera maior.",
 "d436f00444": "O reforço acontece toda semana",
-"b6c5fa6970": "Uma semana sem aula é uma <1>semana perdida</1>, seja porque a aula foi cancelada, seja porque seu filho não entrou. Semanas perdidas acontecem: <2>2 em cada 8 semanas, tudo bem</2>. Na terceira, sua vaga vai para a próxima família da lista de espera.",
-"49eadac6f0": "Enviamos um e-mail depois da segunda semana perdida, e de novo 2 dias antes de passar a vaga para outra família, para que você sempre possa nos avisar se algo não estiver certo. Você pode pedir para voltar a qualquer momento, e colocaremos seu filho de novo na lista de espera.",
 "be6649d0b2": "<1>O que não conta como semana perdida:</1>",
 "6fba6a6ff7": "Uma aula que você repõe dentro de 7 dias. Peça outro horário ao tutor.",
 "0a13e80db0": "Semanas de férias ou feriado.",
@@ -1354,7 +1352,10 @@
 "e7df56ec86": "O tutor recebe um e-mail na hora, e um lembrete na véspera. Mudou de ideia? Toque em <1>Desfazer</1>, até 24 horas antes.",
 "59dcc965a3": "Reponha a aula",
 "192862e47f": "Peça ao tutor outro horário dentro de 7 dias. Uma aula reposta não conta como semana perdida.",
-"f22c111ab2": "Abra a sua página <1>Minhas aulas</1> em qualquer e-mail de lembrete e toque em Cancelar, pelo menos 2 horas antes do início da aula. Você pode cancelar qualquer aula das próximas 8 semanas, e desfazer até 24 horas antes. O tutor é avisado na hora. O reforço é semanal, então peça ao tutor outro horário dentro de 7 dias: uma aula reposta não conta como semana perdida. 2 semanas perdidas em 8, tudo bem; na terceira, a vaga vai para a próxima família da lista de espera. Para mudar o dia fixo ou fazer uma pausa de algumas semanas, responda a qualquer e-mail nosso. <2>Como funciona o cancelamento</2>.",
 "2483017a1b": "O reforço é semanal. Com ou sem justificativa, uma semana sem aula conta como semana perdida, a menos que você reponha a aula dentro de 7 dias. Duas semanas perdidas em oito, tudo bem. Na terceira, o seu aluno passa para outro tutor.",
-"a63a5d9902": "<1>I need to miss an upcoming session:</1> você não pode ir a uma aula. Avise com pelo menos 24 horas de antecedência e, se puder, reponha a aula dentro de 7 dias: uma semana sem aula conta como semana perdida."
+"a63a5d9902": "<1>I need to miss an upcoming session:</1> você não pode ir a uma aula. Avise com pelo menos 24 horas de antecedência e, se puder, reponha a aula dentro de 7 dias: uma semana sem aula conta como semana perdida.",
+"8ac1217d51": "Uma semana sem aula é uma <1>semana perdida</1>, seja porque a aula foi cancelada, seja porque seu filho não entrou. Seu filho precisa de <2>uma aula toda semana</2>. A primeira semana perdida é um aviso final. Na segunda em 8 semanas, sua vaga vai para a próxima família da lista de espera.",
+"7b590ee126": "Enviamos um e-mail depois da primeira semana perdida, e de novo 2 dias antes de passar a vaga para outra família, para que você possa nos avisar se algo não estiver certo. A criança que perde a vaga por semanas perdidas sai da nossa lista. Se aconteceu algo grave, escreva para nós e uma pessoa vai ler.",
+"758f4c470c": "Abra a sua página <1>Minhas aulas</1> em qualquer e-mail de lembrete e toque em Cancelar, pelo menos 2 horas antes do início da aula. Você pode cancelar qualquer aula das próximas 8 semanas, e desfazer até 24 horas antes. O tutor é avisado na hora. O reforço é semanal, então peça ao tutor outro horário dentro de 7 dias: uma aula reposta não conta como semana perdida. A primeira semana perdida é um aviso final; na segunda em 8 semanas, a vaga vai para a próxima família da lista de espera. Para mudar o dia fixo ou fazer uma pausa de algumas semanas, responda a qualquer e-mail nosso. <2>Como funciona o cancelamento</2>.",
+"9d58d058f5": "Uma semana em que o tutor não pôde."
 }
