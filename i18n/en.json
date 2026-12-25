@@ -673,12 +673,6 @@
 "volunteerlog/"
 ]
 },
-"13e995e854": {
-"en": "<1>Stopping.</1> Tap “No longer need tutoring?” at the bottom of any reminder email, or reply to us. Your child can join the waitlist again later.",
-"pages": [
-"families/"
-]
-},
 "13ed766990": {
 "en": "4th Grade",
 "pages": [
@@ -859,6 +853,12 @@
 },
 "192862e47f": {
 "en": "Ask your tutor for another time within 7 days. A session that is made up does not count as a missed week.",
+"pages": [
+"families/"
+]
+},
+"19401d3c54": {
+"en": "<1>Stopping.</1> Tap “No longer need tutoring?” at the bottom of any reminder email, or reply to us. Stopping is final: your child’s place goes to another child, and to come back later you would need to write to us.",
 "pages": [
 "families/"
 ]
