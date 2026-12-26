@@ -90,7 +90,7 @@
       <div id="sent" class="ok hide"></div>
     </div>
 
-    <div id="loading" class="hide"><p>Loading your Tutor Home...</p></div>
+    <div id="loading" class="hide"><p>Loading your Tutor Home. The first time can take about 10 seconds.</p></div>
     <div id="loadErr" class="hide">
       <p class="err" id="loadErrText"></p>
       <button id="retry" type="button">Try again</button>
@@ -100,6 +100,7 @@
     <div id="result" class="hide">
       <h1 id="who"></h1>
       <p class="muted" id="school"></p>
+      <p class="muted hide" id="updating" role="status">Checking for updates&hellip;</p>
       <div id="todoBox" class="hide"><h2>Sessions to log</h2><p class="muted">These are over and we have no log yet. Log each one within 3 days, or tell us what happened. If it did not happen, a make-up within 7 days saves the week.</p><div id="todo" class="links"></div></div>
       <div id="linksBox" class="hide"><h2>Your students</h2><div id="links" class="links"></div></div>
       <div id="toolsBox" class="hide"><h2>Your tools</h2><div id="tools" class="links"></div></div>
@@ -309,7 +310,7 @@
     }
     function renderHome(h) {
       ["todoBox", "toolsBox", "videosBox"].forEach(hide_);
-      ["todo", "tools", "videos"].forEach(function (id) { el(id).textContent = ""; });
+      ["todo", "tools"].forEach(function (id) { el(id).textContent = ""; });
       if (!h) return;
       (h.todo || []).forEach(function (x) {
         var box = document.createElement("div"); box.className = "stu";
@@ -321,6 +322,9 @@
       addLinks(el("tools"), [["Open my TFA Board", h.board], ["Change my free times", h.times]]);
       if (el("tools").firstChild) show_("toolsBox");
       var v = VIDEOS[h.lang] || VIDEOS.en;
+      show_("videosBox");
+      if (el("videos").getAttribute("data-v") === v.safety) return;   // already there: a video that is playing keeps playing
+      el("videos").textContent = ""; el("videos").setAttribute("data-v", v.safety);
       [["Keeping children safe (2 min)", v.safety], ["How everything works (8 min)", v.tech]].forEach(function (p) {
         var d = document.createElement("details"); d.className = "vid";
         var s = document.createElement("summary"); s.textContent = p[0]; d.appendChild(s);
@@ -331,13 +335,20 @@
         });
         el("videos").appendChild(d);
       });
-      show_("videosBox");
     }
 
     // ---- load the hours ----
+    // 26 Dec 2026: the saved copy (hoursQuick) shows first, then the fresh one replaces it.
     function load() {
+      var fresh = false, shown = false;
       hide_("lookup"); hide_("loadErr"); show_("loading");
-      api("hoursData", [T, K]).then(render).catch(function () {
+      api("hoursQuick", [T, K]).then(function (d) {
+        if (fresh || !d || !d.found) return;
+        shown = true; render(d); show_("updating");
+      }).catch(function () {});
+      api("hoursData", [T, K]).then(function (d) { fresh = true; hide_("updating"); render(d); }).catch(function () {
+        fresh = true; hide_("updating");
+        if (shown) return;   // the saved copy stays on screen
         hide_("loading");
         el("loadErrText").textContent = "We could not load your hours just now. Check your connection and try again.";
         show_("loadErr");
@@ -400,7 +411,7 @@
       var waiting = [];
       if (d.openLetter) waiting.push("a verification letter");
       if (d.openForm) waiting.push("your school's form");
-      if (waiting.length) {
+      if (waiting.length && el("done").classList.contains("hide")) {
         el("done").textContent = "You already have " + waiting.join(" and ") + " waiting with us. We will email you when it is ready.";
         show_("done");
       }
