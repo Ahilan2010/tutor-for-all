@@ -1008,7 +1008,6 @@
 "5c021ac95c": "Cả năm học",
 "5c423ef586": "<1>Đăng ký cho con tôi <2>→</2></1> <3>Câu hỏi thường gặp</3>",
 "5d36b25d0a": "Hỗ trợ tiền mặt hoặc thực phẩm của chính phủ",
-"5e053deee2": "Chúng tôi ghép con bạn với gia sư nói ngôn ngữ này. Một ngôn ngữ ít phổ biến có thể khiến chờ lâu hơn.",
 "618dc368f9": "Hộ gia đình bạn hiện có nhận khoản nào sau đây không? <1>(chọn tất cả những mục đúng)</1>",
 "62202c1f49": "Google / Công cụ tìm kiếm",
 "62c87ccc98": "Chúng tôi lên lịch",
@@ -1080,7 +1079,6 @@
 "cb1349bffb": "Instagram (@tutorforallorg)",
 "cdbce06416": "Điện thoại / Tin nhắn",
 "d008212077": "Có. Hãy cho chúng tôi biết con bạn thoải mái nhất với ngôn ngữ nào, và chúng tôi sẽ ghép em với gia sư nói ngôn ngữ đó. Việc này có thể lâu hơn, vì ít gia sư của chúng tôi nói các ngôn ngữ khác.",
-"d20f9726d0": "Con tôi cũng có thể học bằng tiếng Anh. Việc này có thể giúp chờ ngắn hơn.",
 "d3ac3e477d": "Hãy chọn mọi thời gian có thể. Mỗi buổi học khoảng 1 giờ.",
 "d5656f0ed5": "Đã nhận yêu cầu",
 "d7fef3ee86": "Giáo viên hoặc nhân viên nhà trường",
@@ -1360,5 +1358,13 @@
 "9d58d058f5": "Tuần mà gia sư của bạn không dạy được.",
 "cc7601abcf": "<1>Bạn có con khác đang học từ mẫu giáo đến lớp 5 không?</1> Hãy gửi một mẫu đơn cho mỗi trẻ. Chúng tôi giữ lại thông tin của bạn, nên bạn chỉ cần điền thông tin của trẻ mới.",
 "36dc29ee6c": "Đăng ký cho con khác",
-"4c12ab979f": "Chưa gửi được. Vui lòng trả lời:"
+"4c12ab979f": "Chưa gửi được. Vui lòng trả lời:",
+"021b6fc1cb": "Vui lòng chọn ngôn ngữ con bạn hiểu rõ nhất. Gia sư cần nói ngôn ngữ đó với con bạn, và vẫn có thể giúp con luyện tiếng Anh.",
+"1a39429dec": "Vui lòng trả lời cho con bạn, không phải cho bạn. Câu trả lời không thay đổi vị trí của bạn trong danh sách chờ. Nó giúp con bạn và gia sư hiểu được nhau.",
+"4d30e5d35e": "Không hiểu, hoặc chỉ biết chào hỏi",
+"7153fa0be0": "Một vài từ và câu ngắn",
+"7cbf383803": "Đủ để nghe và trả lời bằng tiếng Anh trong cả một giờ",
+"8d61f7a275": "Chọn một câu trả lời",
+"94a9caa180": "Con bạn hiểu được bao nhiêu tiếng Anh? <1>*</1>",
+"ea27c78a7c": "Chọn ngôn ngữ con bạn hiểu rõ nhất, ngay cả khi bạn muốn con luyện tiếng Anh. Chúng tôi ghép con bạn với gia sư nói ngôn ngữ đó. Ngôn ngữ ít phổ biến hơn có thể phải chờ lâu hơn."
 }

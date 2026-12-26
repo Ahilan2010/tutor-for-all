@@ -1008,7 +1008,6 @@
 "5c021ac95c": "Satu tahun ajaran penuh",
 "5c423ef586": "<1>Daftarkan anak saya <2>→</2></1> <3>Pertanyaan umum</3>",
 "5d36b25d0a": "Bantuan uang tunai atau pangan dari pemerintah",
-"5e053deee2": "Kami mencocokkan anak Anda dengan tutor yang berbicara bahasa ini. Bahasa yang jarang bisa membuat Anda menunggu lebih lama.",
 "618dc368f9": "Apakah rumah tangga Anda saat ini menerima salah satu dari berikut? <1>(pilih semua yang sesuai)</1>",
 "62202c1f49": "Google / Mesin pencari",
 "62c87ccc98": "Kami menjadwalkan",
@@ -1080,7 +1079,6 @@
 "cb1349bffb": "Instagram (@tutorforallorg)",
 "cdbce06416": "Telepon / Pesan teks",
 "d008212077": "Ya. Beri tahu kami bahasa apa yang paling nyaman bagi anak Anda, dan kami akan mencocokkannya dengan tutor yang berbicara bahasa itu. Ini bisa lebih lama, karena tidak banyak tutor kami yang berbicara bahasa lain.",
-"d20f9726d0": "Anak saya juga bisa diajar dalam bahasa Inggris. Ini bisa membuat waktu tunggu lebih singkat.",
 "d3ac3e477d": "Pilih semua waktu yang mungkin. Setiap sesi sekitar 1 jam.",
 "d5656f0ed5": "Permintaan diterima",
 "d7fef3ee86": "Guru atau staf sekolah",
@@ -1360,5 +1358,13 @@
 "9d58d058f5": "Minggu ketika tutor Anda berhalangan.",
 "cc7601abcf": "<1>Apakah Anda punya anak lain di TK sampai kelas 5?</1> Kirim satu formulir untuk setiap anak. Data Anda tetap tersimpan, jadi Anda hanya mengisi data anak yang baru.",
 "36dc29ee6c": "Daftarkan anak lain",
-"4c12ab979f": "Belum terkirim. Mohon jawab:"
+"4c12ab979f": "Belum terkirim. Mohon jawab:",
+"021b6fc1cb": "Pilih bahasa yang paling dipahami anak Anda. Tutor perlu berbicara dalam bahasa itu dengan anak Anda, dan tetap bisa membantunya berlatih bahasa Inggris.",
+"1a39429dec": "Jawablah untuk anak Anda, bukan untuk diri Anda sendiri. Ini tidak mengubah posisi Anda di daftar tunggu. Ini memastikan anak Anda dan tutor bisa saling memahami.",
+"4d30e5d35e": "Tidak sama sekali, atau hanya salam",
+"7153fa0be0": "Beberapa kata dan kalimat pendek",
+"7cbf383803": "Cukup untuk mendengarkan dan menjawab dalam bahasa Inggris selama satu jam penuh",
+"8d61f7a275": "Pilih jawaban",
+"94a9caa180": "Seberapa banyak bahasa Inggris yang dipahami anak Anda? <1>*</1>",
+"ea27c78a7c": "Pilih bahasa yang paling dipahami anak Anda, meskipun Anda ingin ia berlatih bahasa Inggris. Kami mencarikan tutor yang menguasainya. Bahasa yang kurang umum bisa berarti waktu tunggu lebih lama."
 }

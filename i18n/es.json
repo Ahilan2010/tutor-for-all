@@ -1008,7 +1008,6 @@
 "5c021ac95c": "Todo un año escolar",
 "5c423ef586": "<1>Inscribir a mi hijo <2>→</2></1> <3>Preguntas frecuentes</3>",
 "5d36b25d0a": "Ayuda del gobierno en dinero o alimentos",
-"5e053deee2": "Asignamos a su hijo un tutor que hable este idioma. Un idioma poco común puede significar más espera.",
 "618dc368f9": "¿Recibe su hogar actualmente alguna de estas ayudas? <1>(marque todas las que correspondan)</1>",
 "62202c1f49": "Google / Buscador",
 "62c87ccc98": "Programamos",
@@ -1080,7 +1079,6 @@
 "cb1349bffb": "Instagram (@tutorforallorg)",
 "cdbce06416": "Teléfono / Mensaje de texto",
 "d008212077": "Sí. Díganos en qué idioma se siente más cómodo su hijo y le asignaremos un tutor que lo hable. Puede tardar más, porque pocos de nuestros tutores hablan otros idiomas.",
-"d20f9726d0": "A mi hijo también se le puede dar tutoría en inglés. Esto puede acortar la espera.",
 "d3ac3e477d": "Marque todos los que podrían servir. Cada sesión dura aproximadamente 1 hora.",
 "d5656f0ed5": "Solicitud recibida",
 "d7fef3ee86": "Maestro o personal de la escuela",
@@ -1360,5 +1358,13 @@
 "9d58d058f5": "Una semana en la que su tutor no pudo.",
 "cc7601abcf": "<1>¿Tiene otro hijo o hija entre kínder y 5.º grado?</1> Envíe un formulario por cada niño. Guardamos sus datos, así que solo tiene que llenar los del nuevo niño.",
 "36dc29ee6c": "Inscribir a otro hijo o hija",
-"4c12ab979f": "Aún no se ha enviado. Por favor, responda:"
+"4c12ab979f": "Aún no se ha enviado. Por favor, responda:",
+"021b6fc1cb": "Elija el idioma que su hijo entiende mejor. El tutor debe hablarlo con su hijo, y aun así puede ayudarle a practicar inglés.",
+"1a39429dec": "Responda por su hijo, no por usted. No cambia su lugar en la lista de espera. Sirve para que su hijo y el tutor puedan entenderse.",
+"4d30e5d35e": "Nada, o solo saludos",
+"7153fa0be0": "Algunas palabras y frases cortas",
+"7cbf383803": "Lo suficiente para escuchar y responder en inglés durante una hora completa",
+"8d61f7a275": "Seleccione una respuesta",
+"94a9caa180": "¿Cuánto inglés entiende su hijo? <1>*</1>",
+"ea27c78a7c": "Elija el idioma que su hijo entiende mejor, aunque quiera que practique inglés. Asignamos a su hijo un tutor que lo hable. Un idioma poco común puede significar más espera."
 }

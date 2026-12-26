@@ -1008,7 +1008,6 @@
 "5c021ac95c": "Toute l'année scolaire",
 "5c423ef586": "<1>Inscrire mon enfant <2>→</2></1> <3>Questions fréquentes</3>",
 "5d36b25d0a": "Aide de l'État en argent ou en nourriture",
-"5e053deee2": "Nous associons votre enfant à un tuteur qui parle cette langue. Une langue moins courante peut allonger l'attente.",
 "618dc368f9": "Votre foyer reçoit-il actuellement l'une de ces aides ? <1>(cochez tout ce qui s'applique)</1>",
 "62202c1f49": "Google / moteur de recherche",
 "62c87ccc98": "Nous planifions",
@@ -1080,7 +1079,6 @@
 "cb1349bffb": "Instagram (@tutorforallorg)",
 "cdbce06416": "Téléphone / SMS",
 "d008212077": "Oui. Dites-nous dans quelle langue votre enfant est le plus à l'aise, et nous l'associerons à un tuteur qui la parle. Cela peut prendre plus de temps, car moins de nos tuteurs parlent d'autres langues.",
-"d20f9726d0": "Mon enfant peut aussi avoir des cours en anglais. Cela peut raccourcir l'attente.",
 "d3ac3e477d": "Cochez tout ce qui pourrait convenir. Chaque séance dure environ 1 heure.",
 "d5656f0ed5": "Demande reçue",
 "d7fef3ee86": "Enseignant ou personnel de l'école",
@@ -1360,5 +1358,13 @@
 "9d58d058f5": "Une semaine où votre tuteur n’était pas disponible.",
 "cc7601abcf": "<1>Avez-vous un autre enfant, de la maternelle au CM2 (5th grade) ?</1> Envoyez un formulaire par enfant. Nous gardons vos informations : vous ne remplissez que celles du nouvel enfant.",
 "36dc29ee6c": "Inscrire un autre enfant",
-"4c12ab979f": "Pas encore envoyé. Merci de répondre à :"
+"4c12ab979f": "Pas encore envoyé. Merci de répondre à :",
+"021b6fc1cb": "Choisissez la langue que votre enfant comprend le mieux. Le tuteur doit la parler avec votre enfant, et il pourra quand même l'aider à pratiquer l'anglais.",
+"1a39429dec": "Répondez pour votre enfant, pas pour vous. Cela ne change pas votre place sur la liste d'attente. Cela permet à votre enfant et au tuteur de se comprendre.",
+"4d30e5d35e": "Pas du tout, ou seulement les salutations",
+"7153fa0be0": "Quelques mots et des phrases courtes",
+"7cbf383803": "Assez pour écouter et répondre en anglais pendant une heure entière",
+"8d61f7a275": "Choisissez une réponse",
+"94a9caa180": "Votre enfant comprend-il l'anglais ? <1>*</1>",
+"ea27c78a7c": "Choisissez la langue que votre enfant comprend le mieux, même si vous voulez qu'il pratique l'anglais. Nous lui trouvons un tuteur qui la parle. Une langue moins courante peut allonger l'attente."
 }
