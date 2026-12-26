@@ -189,6 +189,7 @@
 <input name="form_type" type="hidden" value="student"/>
 <input name="site_language" type="hidden" value="en"/>
 <input id="homeLanguageValue" name="home_language" type="hidden" value=""/>
+<input id="lessonLanguageValue" name="lesson_language" type="hidden" value=""/>
 <input autocomplete="off" name="website" style="display:none" tabindex="-1" type="text"/>
 <!-- SECTION 1: Student Info -->
 <p class="form-part">1. Datos del estudiante</p>
@@ -273,15 +274,21 @@
 <option data-no-i18n="" translate="no" value="Italian">Italian / Italiano</option>
 <option value="Other">Otro idioma</option>
 </select>
-<span class="form-hint">Asignamos a su hijo un tutor que hable este idioma. Un idioma poco común puede significar más espera.</span>
+<span class="form-hint">Elija el idioma que su hijo entiende mejor, aunque quiera que practique inglés. Asignamos a su hijo un tutor que lo hable. Un idioma poco común puede significar más espera.</span>
 </div>
 <div class="form-group" hidden="" id="homeLanguageOtherGroup">
 <label class="form-label" for="homeLanguageOther">¿Qué idioma? <span class="req">*</span></label>
 <input class="form-input" id="homeLanguageOther" maxlength="60" placeholder="p. ej., nepalí" type="text"/>
 </div>
-<div class="form-group" hidden="" id="alsoEnglishGroup">
-<label class="checkbox-item">
-<input id="alsoEnglish" type="checkbox"/> A mi hijo también se le puede dar tutoría en inglés. Esto puede acortar la espera. </label>
+<div class="form-group">
+<label class="form-label" for="childEnglish">¿Cuánto inglés entiende su hijo? <span class="req">*</span></label>
+<select class="form-select" id="childEnglish" onchange="toggleHomeLanguage()" required="">
+<option disabled="" selected="" value="">Seleccione una respuesta</option>
+<option value="lesson">Lo suficiente para escuchar y responder en inglés durante una hora completa</option>
+<option value="some">Algunas palabras y frases cortas</option>
+<option value="none">Nada, o solo saludos</option>
+</select>
+<span class="form-hint">Responda por su hijo, no por usted. No cambia su lugar en la lista de espera. Sirve para que su hijo y el tutor puedan entenderse.</span>
 </div>
 <div class="form-group">
 <label class="form-label">¿Está su hijo aprendiendo inglés como idioma nuevo? <span class="req">*</span></label>
@@ -925,6 +932,7 @@
 </div>
 </footer>
 <script id="tfa-strings" type="application/json">{
+  "pickChildLanguage": "Elija el idioma que su hijo entiende mejor. El tutor debe hablarlo con su hijo, y aun así puede ayudarle a practicar inglés.",
   "needSubject": "Seleccione al menos una materia en la que su hijo necesite ayuda.",
   "needSlot": "Seleccione al menos un horario de disponibilidad.",
   "needSignature": "Escriba su nombre completo como firma electrónica antes de enviar.",
@@ -972,17 +980,19 @@
         document.getElementById('homeLanguageOtherGroup').hidden = !isOther;
         other.required = isOther;
         if (!isOther) other.value = '';
-        const notEnglish = !!sel.value && sel.value !== 'English';
-        document.getElementById('alsoEnglishGroup').hidden = !notEnglish;
-        if (!notEnglish) document.getElementById('alsoEnglish').checked = false;
+        // An English lesson for a child who cannot follow one helps nobody: they must choose the language the child understands.
+        const level = document.getElementById('childEnglish').value;
+        sel.setCustomValidity(sel.value === 'English' && level && level !== 'lesson' ? TFA.t('pickChildLanguage') : '');
     }
 
-    // The language the matching code reads: "Spanish", or "Spanish and English" when either one is fine.
+    // What the matching code reads (language.gs): home_language = "Spanish", or "Spanish and English" when either one is fine;
+    // lesson_language = the languages the child can follow a whole lesson in, "Spanish" or "Spanish, English".
     function setHomeLanguage() {
         const sel = document.getElementById('homeLanguage');
         const base = sel.value === 'Other' ? document.getElementById('homeLanguageOther').value.trim() : sel.value;
-        document.getElementById('homeLanguageValue').value =
-            base + (base && document.getElementById('alsoEnglish').checked ? ' and English' : '');
+        const both = base && base !== 'English' && document.getElementById('childEnglish').value === 'lesson';
+        document.getElementById('homeLanguageValue').value = base + (both ? ' and English' : '');
+        document.getElementById('lessonLanguageValue').value = base + (both ? ', English' : '');
     }
 
     // On a page in another language, start with that language.
@@ -1019,6 +1029,8 @@
             if (el) el.value = '';
         });
         form.querySelectorAll('input[name="subjects_needed"], input[name="is_esl"], input[name="accuracy_confirmed"]').forEach(function (el) { el.checked = false; });
+        document.getElementById('childEnglish').value = '';
+        toggleHomeLanguage();
         const btn = form.querySelector('.form-submit-btn');
         btn.textContent = TFA.t('submitLabel');
         btn.disabled = false;

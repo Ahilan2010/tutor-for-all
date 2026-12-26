@@ -86,6 +86,12 @@
 "safety/"
 ]
 },
+"021b6fc1cb": {
+"en": "Please choose the language your child understands best. The tutor needs to speak it with your child, and can still help them practice English.",
+"pages": [
+"requesttutoring/"
+]
+},
 "02277d0d59": {
 "en": "Our minimum requirement is a 3.5 unweighted GPA. Your entry is below 3.5. Would you still like to submit? We review all applications on a case-by-case basis.",
 "pages": [
@@ -867,6 +873,12 @@
 "en": "<1>2% of the way there</1><2>Every dollar counts at this stage</2>",
 "pages": [
 "donate/"
+]
+},
+"1a39429dec": {
+"en": "Please answer for your child, not for yourself. It does not change your place on the waitlist. It makes sure your child and the tutor can understand each other.",
+"pages": [
+"requesttutoring/"
 ]
 },
 "1a4a36ff92": {
@@ -2676,6 +2688,12 @@
 "volunteerlog/"
 ]
 },
+"4d30e5d35e": {
+"en": "None, or only greetings",
+"pages": [
+"requesttutoring/"
+]
+},
 "4d46b8d16c": {
 "en": "Parents are always welcome",
 "pages": [
@@ -3220,12 +3238,6 @@
 "en": "<1>2. We review it</1> and reply within 3 to 5 school days.",
 "pages": [
 "free-online-tutoring/"
-]
-},
-"5e053deee2": {
-"en": "We match your child with a tutor who speaks this language. A less common language can mean a longer wait.",
-"pages": [
-"requesttutoring/"
 ]
 },
 "5e17af4ce6": {
@@ -4042,6 +4054,12 @@
 "requesttutoring/"
 ]
 },
+"7153fa0be0": {
+"en": "Some words and short sentences",
+"pages": [
+"requesttutoring/"
+]
+},
 "71e1f7d50f": {
 "en": "Northern Territory – Darwin (ACST) – clocks never change",
 "pages": [
@@ -4437,6 +4455,12 @@
 "en": "<1>Parents welcome.</1> A parent or guardian can sit in on any session, with no notice.",
 "pages": [
 "safety/"
+]
+},
+"7cbf383803": {
+"en": "Enough to listen and answer in English for a whole hour",
+"pages": [
+"requesttutoring/"
 ]
 },
 "7cd584523f": {
@@ -5058,6 +5082,12 @@
 "becomeatutor/"
 ]
 },
+"8d61f7a275": {
+"en": "Select an answer",
+"pages": [
+"requesttutoring/"
+]
+},
 "8d64941c82": {
 "en": "US – Eastern (ET)",
 "pages": [
@@ -5325,6 +5355,12 @@
 "en": "Step 4",
 "pages": [
 "onboarding/"
+]
+},
+"94a9caa180": {
+"en": "How much English does your child understand? <1>*</1>",
+"pages": [
+"requesttutoring/"
 ]
 },
 "94ab5217d4": {
@@ -7496,12 +7532,6 @@
 "safety/"
 ]
 },
-"d20f9726d0": {
-"en": "My child can also be tutored in English. This can mean a shorter wait.",
-"pages": [
-"requesttutoring/"
-]
-},
 "d249e4c224": {
 "en": "Select all Monday",
 "pages": [
@@ -8278,6 +8308,12 @@
 "en": "US – Hawaii (HST)",
 "pages": [
 "becomeatutor/",
+"requesttutoring/"
+]
+},
+"ea27c78a7c": {
+"en": "Choose the language your child understands best, even if you want them to practice English. We match your child with a tutor who speaks it. A less common language can mean a longer wait.",
+"pages": [
 "requesttutoring/"
 ]
 },

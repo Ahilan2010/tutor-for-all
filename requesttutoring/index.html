@@ -215,6 +215,7 @@
                     <input type="hidden" name="form_type" value="student">
                     <input type="hidden" name="site_language" value="en">
                     <input type="hidden" name="home_language" id="homeLanguageValue" value="">
+                    <input type="hidden" name="lesson_language" id="lessonLanguageValue" value="">
                     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
                     <!-- SECTION 1: Student Info -->
@@ -312,7 +313,7 @@
                                 <option value="Italian" translate="no" data-no-i18n>Italian / Italiano</option>
                                 <option value="Other">Another language</option>
                         </select>
-                        <span class="form-hint">We match your child with a tutor who speaks this language. A less common language can mean a longer wait.</span>
+                        <span class="form-hint">Choose the language your child understands best, even if you want them to practice English. We match your child with a tutor who speaks it. A less common language can mean a longer wait.</span>
                     </div>
 
                     <div class="form-group" id="homeLanguageOtherGroup" hidden>
@@ -320,10 +321,15 @@
                         <input type="text" id="homeLanguageOther" class="form-input" maxlength="60" placeholder="e.g., Nepali">
                     </div>
 
-                    <div class="form-group" id="alsoEnglishGroup" hidden>
-                        <label class="checkbox-item">
-                            <input type="checkbox" id="alsoEnglish"> My child can also be tutored in English. This can mean a shorter wait.
-                        </label>
+                    <div class="form-group">
+                        <label class="form-label" for="childEnglish">How much English does your child understand? <span class="req">*</span></label>
+                        <select id="childEnglish" class="form-select" required onchange="toggleHomeLanguage()">
+                                <option value="" disabled selected>Select an answer</option>
+                                <option value="lesson">Enough to listen and answer in English for a whole hour</option>
+                                <option value="some">Some words and short sentences</option>
+                                <option value="none">None, or only greetings</option>
+                        </select>
+                        <span class="form-hint">Please answer for your child, not for yourself. It does not change your place on the waitlist. It makes sure your child and the tutor can understand each other.</span>
                     </div>
 
                     <div class="form-group">
@@ -1037,6 +1043,7 @@
 </footer>
 
 <script type="application/json" id="tfa-strings">{
+  "pickChildLanguage": "Please choose the language your child understands best. The tutor needs to speak it with your child, and can still help them practice English.",
   "needSubject": "Please select at least one subject your child needs help with.",
   "needSlot": "Please select at least one availability time slot.",
   "needSignature": "Please type your full name as your electronic signature before submitting.",
@@ -1084,17 +1091,19 @@
         document.getElementById('homeLanguageOtherGroup').hidden = !isOther;
         other.required = isOther;
         if (!isOther) other.value = '';
-        const notEnglish = !!sel.value && sel.value !== 'English';
-        document.getElementById('alsoEnglishGroup').hidden = !notEnglish;
-        if (!notEnglish) document.getElementById('alsoEnglish').checked = false;
+        // An English lesson for a child who cannot follow one helps nobody: they must choose the language the child understands.
+        const level = document.getElementById('childEnglish').value;
+        sel.setCustomValidity(sel.value === 'English' && level && level !== 'lesson' ? TFA.t('pickChildLanguage') : '');
     }
 
-    // The language the matching code reads: "Spanish", or "Spanish and English" when either one is fine.
+    // What the matching code reads (language.gs): home_language = "Spanish", or "Spanish and English" when either one is fine;
+    // lesson_language = the languages the child can follow a whole lesson in, "Spanish" or "Spanish, English".
     function setHomeLanguage() {
         const sel = document.getElementById('homeLanguage');
         const base = sel.value === 'Other' ? document.getElementById('homeLanguageOther').value.trim() : sel.value;
-        document.getElementById('homeLanguageValue').value =
-            base + (base && document.getElementById('alsoEnglish').checked ? ' and English' : '');
+        const both = base && base !== 'English' && document.getElementById('childEnglish').value === 'lesson';
+        document.getElementById('homeLanguageValue').value = base + (both ? ' and English' : '');
+        document.getElementById('lessonLanguageValue').value = base + (both ? ', English' : '');
     }
 
     // On a page in another language, start with that language.
@@ -1131,6 +1140,8 @@
             if (el) el.value = '';
         });
         form.querySelectorAll('input[name="subjects_needed"], input[name="is_esl"], input[name="accuracy_confirmed"]').forEach(function (el) { el.checked = false; });
+        document.getElementById('childEnglish').value = '';
+        toggleHomeLanguage();
         const btn = form.querySelector('.form-submit-btn');
         btn.textContent = TFA.t('submitLabel');
         btn.disabled = false;
