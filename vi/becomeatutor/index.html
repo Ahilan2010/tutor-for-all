@@ -238,7 +238,7 @@
 </li>
 <li>
 <h3>Làm quen</h3>
-<p>Các video tập huấn ngắn, rồi một mẫu ngắn: năm câu hỏi về cách buổi học diễn ra và cách chúng tôi giữ an toàn cho học sinh, Quy tắc ứng xử, và thời gian rảnh của bạn. Muốn dùng ngôn ngữ khác? Bạn có thể đọc toàn bộ khóa tập huấn và làm bài kiểm tra bằng ngôn ngữ của bạn. Sau đó là một cuộc gọi video chào hỏi ngắn, hoặc một video ngắn về bạn.</p>
+<p>Một trang, khoảng 20 phút, bằng ngôn ngữ của bạn: hai video tập huấn ngắn, các quy tắc giữ an toàn cho học sinh, và năm câu hỏi. Bạn có thể làm ngay sau khi nộp đơn. Sau đó là một cuộc gọi video chào hỏi ngắn, hoặc một video ngắn về bạn.</p>
 </li>
 <li>
 <h3>Được ghép cặp</h3>
@@ -261,9 +261,15 @@
 </div>
 </div>
 <div>
+<style>.train-now { margin: 0.8rem 0 1.4rem; padding-bottom: 1.3rem; border-bottom: 1px solid rgba(21,41,79,.15); } .train-now p + p { margin-top: 0.9rem; } .success-message .train-now .btn { color: var(--navy-deep); text-decoration: none; }</style>
 <div class="success-message" id="successMsg" role="status">
 <p class="eyebrow">Đã nhận đơn đăng ký</p>
 <h3>Cảm ơn bạn! Chúng tôi đã nhận được.</h3>
+<div class="train-now" hidden="" id="trainNow">
+<p><strong>Bước tiếp theo: khóa tập huấn của bạn. Bạn không cần đợi chúng tôi.</strong> Chỉ một trang và mất khoảng 20 phút: hai video ngắn, các quy tắc giữ an toàn cho trẻ em, và năm câu hỏi. Hãy làm ngay để sẵn sàng cho học sinh đầu tiên khi bạn được nhận.</p>
+<p><a class="btn btn--gold" href="/vi/onboarding/" id="trainLink">Bắt đầu tập huấn</a></p>
+<p>Chưa có thời gian? Đường dẫn này cũng có trong email chúng tôi đang gửi bạn.</p>
+</div>
 <p>Vui lòng kiểm tra hộp thư đến VÀ cả thư mục thư rác hoặc quảng cáo trong vài phút tới để tìm email từ <a href="mailto:tutorforallnonprofit@gmail.com">tutorforallnonprofit@gmail.com</a>, rồi trả lời “Got it”. Việc này giúp các email sau của chúng tôi không bị vào thư rác. Chúng tôi trả lời trong 3 đến 5 ngày học.</p>
 </div>
 <div class="form-card" id="tutorFormCard">
@@ -359,6 +365,7 @@
 <label class="checkbox-item">
 <input name="subjects" type="checkbox" value="Both"/> Cả hai (Toán và Đọc) </label>
 </div>
+<span class="form-hint">Phần lớn học sinh của chúng tôi cần giúp cả hai môn. Nếu bạn đạt từ 90 trở lên ở cả hai môn, hãy chọn Cả hai. Môn đọc ở tuổi này nghĩa là nghe trẻ đọc và nói chuyện về câu chuyện.</span>
 </div>
 <div class="form-group">
 <label class="form-label">Các lớp bạn thoải mái dạy <span class="req">*</span></label>
@@ -1067,6 +1074,14 @@
 
     TFA.setupForm(document.getElementById('tutorForm'));
 
+    // The script answers with this tutor's private training link. Only a link to our own training page is used.
+    function showTraining(reply) {
+        const next = reply && typeof reply.next === 'string' ? reply.next : '';
+        if (!/^https:\/\/tutorforall\.org\/([a-z]{2}\/)?onboarding\/\?t=/.test(next)) return;
+        document.getElementById('trainLink').href = next;
+        document.getElementById('trainNow').hidden = false;
+    }
+
     async function handleTutorSubmit(e) {
         e.preventDefault();
         const form = e.target;
@@ -1135,7 +1150,9 @@
                 method: 'POST',
                 body: data
             });
+            const reply = response.clone();
             if (await TFA.accepted(response)) {
+                showTraining(await reply.json().catch(() => null));
                 document.getElementById('tutorFormCard').style.display = 'none';
                 const msg = document.getElementById('successMsg');
                 msg.style.display = 'block';

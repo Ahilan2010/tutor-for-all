@@ -236,7 +236,7 @@
 </li>
 <li>
 <h3>ऑनबोर्डिंग</h3>
-<p>छोटे ट्रेनिंग वीडियो, फिर एक छोटा फ़ॉर्म: सेशन कैसे चलते हैं और हम बच्चों को सुरक्षित कैसे रखते हैं, इस पर पाँच सवाल, हमारी आचार संहिता, और आपका खाली समय। कोई और भाषा पसंद है? आप पूरी ट्रेनिंग अपनी भाषा में पढ़ सकते हैं और क्विज़ भी उसी में दे सकते हैं। फिर एक छोटी हेलो वीडियो कॉल, या अपना एक छोटा वीडियो।</p>
+<p>एक ही पेज, करीब 20 मिनट, आपकी भाषा में: दो छोटे ट्रेनिंग वीडियो, बच्चों को सुरक्षित रखने के नियम, और पाँच सवाल। आप इसे आवेदन के तुरंत बाद कर सकते हैं। फिर एक छोटी हेलो वीडियो कॉल, या अपना एक छोटा वीडियो।</p>
 </li>
 <li>
 <h3>जोड़ा जाना</h3>
@@ -259,9 +259,15 @@
 </div>
 </div>
 <div>
+<style>.train-now { margin: 0.8rem 0 1.4rem; padding-bottom: 1.3rem; border-bottom: 1px solid rgba(21,41,79,.15); } .train-now p + p { margin-top: 0.9rem; } .success-message .train-now .btn { color: var(--navy-deep); text-decoration: none; }</style>
 <div class="success-message" id="successMsg" role="status">
 <p class="eyebrow">आवेदन मिल गया</p>
 <h3>धन्यवाद! हमें मिल गया।</h3>
+<div class="train-now" hidden="" id="trainNow">
+<p><strong>अगला कदम: आपकी ट्रेनिंग। हमारा इंतज़ार करने की ज़रूरत नहीं है।</strong> यह एक ही पेज है और करीब 20 मिनट लगते हैं: दो छोटे वीडियो, बच्चों को सुरक्षित रखने के नियम, और पाँच सवाल। इसे अभी कर लीजिए, तो चुने जाते ही आप अपने पहले बच्चे के लिए तैयार होंगे।</p>
+<p><a class="btn btn--gold" href="/hi/onboarding/" id="trainLink">मेरी ट्रेनिंग शुरू करें</a></p>
+<p>अभी समय नहीं है? यही लिंक उस ईमेल में है जो हम आपको भेज रहे हैं।</p>
+</div>
 <p>कृपया अगले कुछ मिनटों में अपना इनबॉक्स और स्पैम या प्रमोशन फ़ोल्डर भी देखें। वहाँ <a href="mailto:tutorforallnonprofit@gmail.com">tutorforallnonprofit@gmail.com</a> से एक ईमेल होगा, उसके जवाब में “Got it” लिख दें। इससे हमारे अगले ईमेल स्पैम में नहीं जाएँगे। हम स्कूल के 3 से 5 दिनों में जवाब देते हैं।</p>
 </div>
 <div class="form-card" id="tutorFormCard">
@@ -357,6 +363,7 @@
 <label class="checkbox-item">
 <input name="subjects" type="checkbox" value="Both"/> दोनों (गणित और पढ़ना) </label>
 </div>
+<span class="form-hint">हमारे ज़्यादातर बच्चों को दोनों में मदद चाहिए। अगर दोनों में आपके 90 या उससे ज़्यादा अंक हैं, तो कृपया "दोनों" चुनिए। इस उम्र में पढ़ने का मतलब है बच्चे को पढ़ते हुए सुनना और कहानी पर बात करना।</span>
 </div>
 <div class="form-group">
 <label class="form-label">जिन कक्षाओं को पढ़ाने में आप सहज हैं <span class="req">*</span></label>
@@ -1065,6 +1072,14 @@
 
     TFA.setupForm(document.getElementById('tutorForm'));
 
+    // The script answers with this tutor's private training link. Only a link to our own training page is used.
+    function showTraining(reply) {
+        const next = reply && typeof reply.next === 'string' ? reply.next : '';
+        if (!/^https:\/\/tutorforall\.org\/([a-z]{2}\/)?onboarding\/\?t=/.test(next)) return;
+        document.getElementById('trainLink').href = next;
+        document.getElementById('trainNow').hidden = false;
+    }
+
     async function handleTutorSubmit(e) {
         e.preventDefault();
         const form = e.target;
@@ -1133,7 +1148,9 @@
                 method: 'POST',
                 body: data
             });
+            const reply = response.clone();
             if (await TFA.accepted(response)) {
+                showTraining(await reply.json().catch(() => null));
                 document.getElementById('tutorFormCard').style.display = 'none';
                 const msg = document.getElementById('successMsg');
                 msg.style.display = 'block';
