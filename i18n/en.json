@@ -110,6 +110,12 @@
 "becomeatutor/"
 ]
 },
+"02b450ea3a": {
+"en": "That is fine, and thank you for applying. Tap the button and we will close your application and stop writing to you. You can apply again any time.",
+"pages": [
+"onboarding/"
+]
+},
 "03077871f1": {
 "en": "Support Tutor-For-All",
 "pages": [
@@ -574,6 +580,12 @@
 },
 "1071f57308": {
 "en": "<1>04</1> Quiz",
+"pages": [
+"onboarding/"
+]
+},
+"10a3045981": {
+"en": "Can't tutor any more?",
 "pages": [
 "onboarding/"
 ]
@@ -1280,12 +1292,6 @@
 "donate/"
 ]
 },
-"249a013475": {
-"en": "Read everything on this page, then answer the five questions at the bottom. It takes about 30 minutes, and you can take the quiz as many times as you need.",
-"pages": [
-"onboarding/"
-]
-},
 "24b2a0993d": {
 "en": "Mon",
 "pages": [
@@ -1727,6 +1733,12 @@
 "faq/"
 ]
 },
+"3130cfa85e": {
+"en": "Watch the two videos, read this page, then answer the five questions at the bottom. It takes about 20 minutes, and you can take the quiz as many times as you need.",
+"pages": [
+"onboarding/"
+]
+},
 "3146188333": {
 "en": "Organizations who've given books, funds, and an early vote of confidence.",
 "pages": [
@@ -1737,6 +1749,12 @@
 "en": "If you have questions about eligibility, scheduling, or anything else, we're happy to talk it through before you sign up.",
 "pages": [
 "requesttutoring/"
+]
+},
+"31ca65796c": {
+"en": "To take the quiz, open this page from the link in our email to you. If the link is too old, email tutorforallnonprofit@gmail.com and we will send a new one.",
+"pages": [
+"onboarding/"
 ]
 },
 "31ed6eaad5": {
@@ -1781,6 +1799,12 @@
 "pages": [
 "becomeatutor/",
 "requesttutoring/"
+]
+},
+"33493d89c1": {
+"en": "We need to see who you are. It takes about two minutes and it is not an interview. There is nothing to book: just join at the time you pick.",
+"pages": [
+"onboarding/"
 ]
 },
 "33cefb7413": {
@@ -2244,6 +2268,12 @@
 "en": "<1>02</1> Why elementary",
 "pages": [
 "home"
+]
+},
+"43d0fb38ab": {
+"en": "We sent you an email with the last step. After that, we match you with a student. Keep checking your inbox and your spam folder.",
+"pages": [
+"onboarding/"
 ]
 },
 "4409455ba5": {
@@ -3330,6 +3360,12 @@
 "volunteerlog/"
 ]
 },
+"603eccb0fa": {
+"en": "We are still reading your application, and you will hear from us within 3 to 5 school days. Keep checking your inbox and your spam folder.",
+"pages": [
+"onboarding/"
+]
+},
 "6070163588": {
 "en": "How We Keep Children Safe in Online Tutoring | Tutor-For-All",
 "pages": [
@@ -3389,6 +3425,12 @@
 "en": "Google / Search engine",
 "pages": [
 "requesttutoring/"
+]
+},
+"624dd82f3d": {
+"en": "How would you like to say hello? <1>*</1>",
+"pages": [
+"onboarding/"
 ]
 },
 "6264184365": {
@@ -3658,12 +3700,6 @@
 "onboarding/"
 ]
 },
-"6662163f11": {
-"en": "To take the quiz, open this page from the link in your acceptance email. If the link is too old, email tutorforallnonprofit@gmail.com and we will send a new one.",
-"pages": [
-"onboarding/"
-]
-},
 "66dd33a294": {
 "en": "Tutor-For-All is reserved for <1>K–5 students from low-income households</1>. Every session is online, so we work with families anywhere in the world.",
 "pages": [
@@ -3692,12 +3728,6 @@
 "en": "To run the program, and nothing else",
 "pages": [
 "privacy/"
-]
-},
-"679185b106": {
-"en": "We review your application and reach out within 3–5 school days. If accepted, you get a link to our onboarding: short training videos, five questions on how sessions work and how we keep students safe, our Code of Conduct, and your availability. Prefer another language? You can read the whole training and take the quiz in your language. Then you do a short hello video call, or send us a short video of yourself, and we match you with a student.",
-"pages": [
-"faq/"
 ]
 },
 "67cc55a053": {
@@ -4091,12 +4121,6 @@
 "becomeatutor/"
 ]
 },
-"7306882d2d": {
-"en": "Send a short video",
-"pages": [
-"onboarding/"
-]
-},
 "7364060379": {
 "en": "Email me my link",
 "pages": [
@@ -4149,12 +4173,6 @@
 "en": "Supporters",
 "pages": [
 "faq/"
-]
-},
-"74d147a874": {
-"en": "We sent you an email with the last step. We will watch your video, and then we will match you with a student who speaks your language. Keep checking your inbox and your spam folder.",
-"pages": [
-"onboarding/"
 ]
 },
 "751151198f": {
@@ -4274,6 +4292,12 @@
 "en": "Family referral · 30 minutes",
 "pages": [
 "volunteerlog/"
+]
+},
+"78e09cdfa5": {
+"en": "<1>Next: your training. You don't have to wait for us.</1> It is one page and takes about 20 minutes: two short videos, the rules that keep children safe, and five questions. Do it now and you are ready for your first student as soon as you are accepted.",
+"pages": [
+"becomeatutor/"
 ]
 },
 "7935fd84cd": {
@@ -5126,6 +5150,12 @@
 "faq/"
 ]
 },
+"8e98ecc3f6": {
+"en": "No time right now? The same link is in the email we are sending you.",
+"pages": [
+"becomeatutor/"
+]
+},
 "8eb255894e": {
 "en": "Not sure if you qualify? Apply anyway, or <1>email us</1>.",
 "pages": [
@@ -5477,6 +5507,12 @@
 "onboarding/"
 ]
 },
+"979e25dd99": {
+"en": "Say hello",
+"pages": [
+"onboarding/"
+]
+},
 "97acdf63fe": {
 "en": "Processed securely by PayPal. You can pay by card without a PayPal account.",
 "pages": [
@@ -5543,12 +5579,6 @@
 "en": "Student's First Name <1>*</1>",
 "pages": [
 "requesttutoring/"
-]
-},
-"99052e5c85": {
-"en": "Short training videos, then a short form: five questions on how sessions work and how we keep students safe, our Code of Conduct, and your availability. Prefer another language? You can read the whole training and take the quiz in your language instead. Then a quick hello video call, or a short video of yourself.",
-"pages": [
-"becomeatutor/"
 ]
 },
 "994c74286f": {
@@ -5990,6 +6020,12 @@
 "requesttutoring/"
 ]
 },
+"a4990174c9": {
+"en": "<1>Start my training</1>",
+"pages": [
+"becomeatutor/"
+]
+},
 "a503f3989f": {
 "en": "e.g., Maria",
 "pages": [
@@ -6006,6 +6042,12 @@
 "en": "Tutoring session",
 "pages": [
 "volunteerlog/"
+]
+},
+"a58d1b2718": {
+"en": "<1>Done. Thank you for telling us.</1>",
+"pages": [
+"onboarding/"
 ]
 },
 "a5fb8cca93": {
@@ -6426,10 +6468,22 @@
 "requesttutoring/"
 ]
 },
+"b10c328e35": {
+"en": "Close my application",
+"pages": [
+"onboarding/"
+]
+},
 "b1223241d6": {
 "en": "<1>We're taking a break:</1> sessions stop until a date you choose.",
 "pages": [
 "volunteerlog/"
+]
+},
+"b16560dc9f": {
+"en": "I will send a short video instead",
+"pages": [
+"onboarding/"
 ]
 },
 "b1cd812acb": {
@@ -6834,6 +6888,12 @@
 "families/"
 ]
 },
+"bbbdf1ebb1": {
+"en": "One page, about 20 minutes, in your language: two short training videos, the rules that keep students safe, and five questions. You can do it right after you apply. Then a quick hello video call, or a short video of yourself.",
+"pages": [
+"becomeatutor/"
+]
+},
 "bbd6e32ee1": {
 "en": "Fri",
 "pages": [
@@ -7190,6 +7250,12 @@
 "en": "There’s more on our <1>full FAQ page</1>. Still stuck? Email <2>tutorforallnonprofit@gmail.com</2>. A real person on our team will answer.",
 "pages": [
 "home"
+]
+},
+"c7a50de99e": {
+"en": "Most of our students need help with both. If you have a 90 or above in both, please tick Both. Reading at this age means listening to a child read and talking about the story.",
+"pages": [
+"becomeatutor/"
 ]
 },
 "c8926928af": {
@@ -7826,6 +7892,12 @@
 "en": "<1>I need to stop tutoring:</1> you are leaving. We tell the family and find them a new tutor.",
 "pages": [
 "volunteerlog/"
+]
+},
+"db3812ff43": {
+"en": "Video call,",
+"pages": [
+"onboarding/"
 ]
 },
 "dc1e3a59a5": {
@@ -9052,6 +9124,12 @@
 "en": "Everything that happens after you sign up, and the few things we ask of you. It takes about three minutes to read.",
 "pages": [
 "families/"
+]
+},
+"ffeaf413ca": {
+"en": "You can do your training right away: one page, about 20 minutes, in your language, with two short videos, the rules that keep students safe, and five questions. We review your application and reach out within 3–5 school days. Once you are accepted and trained, you do a short hello video call, or send us a short video of yourself, and we match you with a student.",
+"pages": [
+"faq/"
 ]
 }
 }

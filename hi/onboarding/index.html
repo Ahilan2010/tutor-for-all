@@ -79,11 +79,22 @@
 <div>
 <p class="eyebrow">ट्यूटर ट्रेनिंग</p>
 <h1 class="display">आपकी ट्रेनिंग, <em>आपकी अपनी भाषा में।</em></h1>
-<p class="lede">इस पेज पर सब कुछ पढ़िए, फिर नीचे के पाँच सवालों के जवाब दीजिए। इसमें करीब 30 मिनट लगते हैं, और आप क्विज़ जितनी बार ज़रूरत हो दे सकते हैं।</p>
+<p class="lede">दोनों वीडियो देखिए, यह पेज पढ़िए, फिर नीचे के पाँच सवालों के जवाब दीजिए। इसमें करीब 20 मिनट लगते हैं, और आप क्विज़ जितनी बार ज़रूरत हो दे सकते हैं।</p>
 </div>
-<aside><dl><dt>कदम 1</dt><dd>ट्रेनिंग पढ़िए</dd><dt>कदम 2</dt><dd>5 सवालों के जवाब दीजिए</dd><dt>कदम 3</dt><dd>एक छोटा वीडियो भेजिए</dd><dt>कदम 4</dt><dd>जोड़ा जाना</dd></dl></aside>
+<aside><dl><dt>कदम 1</dt><dd>ट्रेनिंग पढ़िए</dd><dt>कदम 2</dt><dd>5 सवालों के जवाब दीजिए</dd><dt>कदम 3</dt><dd>हेलो कहिए</dd><dt>कदम 4</dt><dd>जोड़ा जाना</dd></dl></aside>
 </div>
 </header>
+<section class="section" hidden="" id="obStop">
+<div class="wrap wrap--narrow">
+<div class="callout">
+<style>#obStop .callout p + p { margin-top: 0.9rem; }</style>
+<h4>अब आप पढ़ा नहीं सकते?</h4>
+<p>कोई बात नहीं, और आवेदन करने के लिए धन्यवाद। बटन दबाइए, हम आपका आवेदन बंद कर देंगे और आपको ईमेल भेजना बंद कर देंगे। आप कभी भी फिर से आवेदन कर सकते हैं।</p>
+<p><button class="btn" id="obStopYes" type="button">मेरा आवेदन बंद करें</button></p>
+<p hidden="" id="obStopped" role="status"><strong>हो गया। बताने के लिए धन्यवाद।</strong></p>
+</div>
+</div>
+</section>
 <section class="section" id="videos">
 <div class="wrap wrap--narrow">
 <p class="eyebrow"><span class="num">00</span> वीडियो</p>
@@ -185,7 +196,8 @@
 <div class="success-message" id="obPassed" role="status">
 <p class="eyebrow">आप पास हो गए</p>
 <h3>शाबाश!</h3>
-<p>हमने आपको आखिरी कदम का ईमेल भेजा है। हम आपका वीडियो देखेंगे, और फिर आपको आपकी भाषा बोलने वाले किसी बच्चे से जोड़ेंगे। अपना इनबॉक्स और स्पैम फ़ोल्डर देखते रहिए।</p>
+<p id="obNext">हमने आपको आखिरी कदम का ईमेल भेजा है। उसके बाद हम आपको किसी बच्चे से जोड़ते हैं। अपना इनबॉक्स और स्पैम फ़ोल्डर देखते रहिए।</p>
+<p hidden="" id="obNextPending">हम अभी आपका आवेदन पढ़ रहे हैं, और स्कूल के 3 से 5 दिनों में आपको जवाब मिलेगा। अपना इनबॉक्स और स्पैम फ़ोल्डर देखते रहिए।</p>
 </div>
 <div class="callout callout--red" hidden="" id="obFailed">
 <h4>कृपया फिर कोशिश कीजिए</h4>
@@ -194,7 +206,7 @@
 </div>
 <div class="callout callout--red" hidden="" id="obNoLink">
 <h4>अपने ईमेल का लिंक इस्तेमाल कीजिए</h4>
-<p>क्विज़ देने के लिए, यह पेज स्वीकृति वाले ईमेल के लिंक से खोलिए। अगर लिंक बहुत पुराना हो गया है, तो tutorforallnonprofit@gmail.com पर ईमेल कीजिए और हम नया भेज देंगे।</p>
+<p>क्विज़ देने के लिए, यह पेज हमारे भेजे हुए ईमेल के लिंक से खोलिए। अगर लिंक बहुत पुराना हो गया है, तो tutorforallnonprofit@gmail.com पर ईमेल कीजिए और हम नया भेज देंगे।</p>
 </div>
 <div class="form-card" id="obCard">
 <div class="form-card-title">ट्यूटर क्विज़</div>
@@ -245,6 +257,19 @@
 <label class="checkbox-item"><input name="q4" required="" type="radio" value="3"/> अपनी जगह पढ़ाने के लिए कोई दूसरा ट्यूटर ढूँढिए</label>
 </div>
 </div>
+<!-- Shown to tutors who can pick a hello call (the script sends the times). Everyone else sends a video. -->
+<div hidden="" id="obHello">
+<hr class="form-divider"/>
+<p class="form-part">हेलो कहिए</p>
+<div class="form-group">
+<label class="form-label">आप हमसे हेलो कैसे कहना चाहेंगे? <span class="req">*</span></label>
+<p class="form-hint">हमें देखना होता है कि आप कौन हैं। इसमें करीब दो मिनट लगते हैं और यह इंटरव्यू नहीं है। कुछ बुक नहीं करना है: बस चुने हुए समय पर जुड़ जाइए।</p>
+<div class="checkbox-group checkbox-group--stack" id="obCalls">
+<label class="checkbox-item"><input name="hello" type="radio" value="video"/> मैं इसकी जगह एक छोटा वीडियो भेजना चाहता/चाहती हूँ</label>
+</div>
+</div>
+</div>
+<div id="obVideoPart">
 <hr class="form-divider"/>
 <p class="form-part">आपका छोटा वीडियो</p>
 <div class="form-group">
@@ -252,6 +277,7 @@
 <p class="form-hint">उसे Google Drive पर डालिए, Share दबाइए, “Anyone with the link” और “Viewer” चुनिए, फिर लिंक यहाँ पेस्ट कीजिए। YouTube का अनलिस्टेड लिंक भी चलता है।</p>
 <label class="form-label" for="obVideo">आपके वीडियो का लिंक <span class="req">*</span></label>
 <input class="form-input" id="obVideo" maxlength="400" placeholder="https://drive.google.com/..." required="" type="url"/>
+</div>
 </div>
 <hr class="form-divider"/>
 <p class="form-part">आपकी सहमति</p>
@@ -320,7 +346,8 @@
   "sending": "भेजा जा रहा है...",
   "sendLabel": "मेरे जवाब भेजें",
   "error": "कुछ गड़बड़ हो गई। कृपया थोड़ी देर में फिर कोशिश कीजिए, या tutorforallnonprofit@gmail.com पर ईमेल कीजिए।",
-  "hello": "इस खाते से साइन इन हैं"
+  "hello": "इस खाते से साइन इन हैं",
+  "call": "वीडियो कॉल,"
 }</script>
 <script src="/world.js?v=1"></script>
 <script defer="" src="/site.js?v=6"></script>
@@ -340,12 +367,55 @@
         document.getElementById('obNoLink').hidden = false;
     }
 
+    function showPassed(pending) {
+        document.getElementById('obNext').hidden = !!pending;
+        document.getElementById('obNextPending').hidden = !pending;
+        document.getElementById('obPassed').style.display = 'block';
+    }
+
+    // The hello-call times come from the script, on the tutor's own clock. The video part shows only when they pick it.
+    function setupHello(calls) {
+        const box = document.getElementById('obCalls');
+        calls.slice().reverse().forEach((label, i) => {
+            const item = document.createElement('label'), input = document.createElement('input');
+            item.className = 'checkbox-item';
+            input.type = 'radio'; input.name = 'hello'; input.value = String(calls.length - 1 - i);
+            item.append(input, ' ' + TFA.t('call') + ' ' + label);
+            box.prepend(item);
+        });
+        const sync = () => {
+            const picked = box.querySelector('input:checked');
+            const video = !!picked && picked.value === 'video';
+            document.getElementById('obVideoPart').hidden = !video;
+            document.getElementById('obVideo').required = video;
+        };
+        box.querySelectorAll('input').forEach(x => { x.required = true; x.addEventListener('change', sync); });
+        document.getElementById('obHello').hidden = false;
+        sync();
+    }
+
     if (!token || !key) showNoLink();
     else api('onboardInfo', [token, key]).then(info => {
         if (!info || !info.ok) return showNoLink();
         document.getElementById('obWho').textContent = TFA.t('hello') + ' ' + info.email;
-        if (info.done) document.getElementById('obPassed').style.display = 'block';
+        if (info.calls && info.calls.length) setupHello(info.calls);
+        if (info.done) showPassed(info.pending);
+        else if (query.get('stop') === '1' && !info.pending) document.getElementById('obStop').hidden = false;
     }).catch(() => { /* the form still works; the server checks the link again */ });
+
+    document.getElementById('obStopYes').addEventListener('click', async function () {
+        this.disabled = true;
+        try {
+            const res = await api('onboardSubmit', [token, key, { stop: true }]);
+            if (!res || !res.ok) throw new Error('not saved');
+            this.hidden = true;
+            document.getElementById('obStopped').hidden = false;
+            document.getElementById('obCard').hidden = true;
+        } catch (err) {
+            this.disabled = false;
+            alert(TFA.t('error'));
+        }
+    });
 
     async function handleOnboarding(e) {
         e.preventDefault();
@@ -358,18 +428,21 @@
         const btn = form.querySelector('.form-submit-btn');
         btn.textContent = TFA.t('sending');
         btn.disabled = true;
+        const hello = form.querySelector('input[name="hello"]:checked');
+        const payload = {
+            answers: answers,
+            videoLink: document.getElementById('obVideo').value.trim(),
+            signature: document.getElementById('obSignature').value.trim()
+        };
+        if (hello && hello.value !== 'video') payload.call = Number(hello.value);
         try {
-            const res = await api('onboardSubmit', [token, key, {
-                answers: answers,
-                videoLink: document.getElementById('obVideo').value.trim(),
-                signature: document.getElementById('obSignature').value.trim()
-            }]);
+            const res = await api('onboardSubmit', [token, key, payload]);
             if (!res || !res.ok) throw new Error('not saved');
             document.getElementById('obFailed').hidden = res.passed;
             if (res.passed) {
                 document.getElementById('obCard').hidden = true;
                 const done = document.getElementById('obPassed');
-                done.style.display = 'block';
+                showPassed(res.pending);
                 window.scrollTo({ top: done.offsetTop - 140, behavior: 'smooth' });
             } else {
                 document.getElementById('obMissed').textContent = (res.missed || []).map(q =>

@@ -408,7 +408,7 @@
                 </li>
                 <li>
                     <h3>Onboarding</h3>
-                    <p>Short training videos, then a short form: five questions on how sessions work and how we keep students safe, our Code of Conduct, and your availability. Prefer another language? You can read the whole training and take the quiz in your language instead. Then a quick hello video call, or a short video of yourself.</p>
+                    <p>One page, about 20 minutes, in your language: two short training videos, the rules that keep students safe, and five questions. You can do it right after you apply. Then a quick hello video call, or a short video of yourself.</p>
                 </li>
                 <li>
                     <h3>Get matched</h3>
@@ -432,9 +432,15 @@
                 </div>
             </div>
             <div>
+                <style>.train-now { margin: 0.8rem 0 1.4rem; padding-bottom: 1.3rem; border-bottom: 1px solid rgba(21,41,79,.15); } .train-now p + p { margin-top: 0.9rem; } .success-message .train-now .btn { color: var(--navy-deep); text-decoration: none; }</style>
                 <div class="success-message" id="successMsg" role="status">
                     <p class="eyebrow">Application received</p>
                     <h3>Thank you! We got it.</h3>
+                    <div id="trainNow" class="train-now" hidden>
+                        <p><strong>Next: your training. You don't have to wait for us.</strong> It is one page and takes about 20 minutes: two short videos, the rules that keep children safe, and five questions. Do it now and you are ready for your first student as soon as you are accepted.</p>
+                        <p><a class="btn btn--gold" id="trainLink" href="/onboarding/">Start my training</a></p>
+                        <p>No time right now? The same link is in the email we are sending you.</p>
+                    </div>
                     <p>Please check your inbox AND your spam or promotions folder for an email from <a href="mailto:tutorforallnonprofit@gmail.com">tutorforallnonprofit@gmail.com</a> in the next few minutes, and reply "Got it" to it. That keeps our next emails out of spam. We reply within 3 to 5 school days.</p>
                 </div>
 
@@ -559,6 +565,7 @@
                                 <input type="checkbox" name="subjects" value="Both"> Both (Math &amp; Reading)
                             </label>
                         </div>
+                        <span class="form-hint">Most of our students need help with both. If you have a 90 or above in both, please tick Both. Reading at this age means listening to a child read and talking about the story.</span>
                     </div>
 
                     <div class="form-group">
@@ -1336,6 +1343,14 @@
 
     TFA.setupForm(document.getElementById('tutorForm'));
 
+    // The script answers with this tutor's private training link. Only a link to our own training page is used.
+    function showTraining(reply) {
+        const next = reply && typeof reply.next === 'string' ? reply.next : '';
+        if (!/^https:\/\/tutorforall\.org\/([a-z]{2}\/)?onboarding\/\?t=/.test(next)) return;
+        document.getElementById('trainLink').href = next;
+        document.getElementById('trainNow').hidden = false;
+    }
+
     async function handleTutorSubmit(e) {
         e.preventDefault();
         const form = e.target;
@@ -1404,7 +1419,9 @@
                 method: 'POST',
                 body: data
             });
+            const reply = response.clone();
             if (await TFA.accepted(response)) {
+                showTraining(await reply.json().catch(() => null));
                 document.getElementById('tutorFormCard').style.display = 'none';
                 const msg = document.getElementById('successMsg');
                 msg.style.display = 'block';
