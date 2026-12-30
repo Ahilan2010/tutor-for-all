@@ -1398,12 +1398,6 @@
 "requesttutoring/"
 ]
 },
-"279f9ffa83": {
-"en": "Free tools in your language",
-"pages": [
-"onboarding/"
-]
-},
 "27cb36a72d": {
 "en": "Complete onboarding",
 "pages": [
@@ -3740,6 +3734,12 @@
 "en": "e.g., Nepali",
 "pages": [
 "requesttutoring/"
+]
+},
+"6850dad886": {
+"en": "Your training, <1>all on one page.</1>",
+"pages": [
+"onboarding/"
 ]
 },
 "6856f50be9": {
@@ -6606,12 +6606,6 @@
 "about/"
 ]
 },
-"b3ef72d854": {
-"en": "Your training, <1>in your language.</1>",
-"pages": [
-"onboarding/"
-]
-},
 "b481a5a4cf": {
 "en": "First Name <1>*</1>",
 "pages": [
@@ -7214,6 +7208,12 @@
 "en": "Comprehension of longer texts",
 "pages": [
 "home"
+]
+},
+"c5cd918215": {
+"en": "Free tools",
+"pages": [
+"onboarding/"
 ]
 },
 "c660637132": {
@@ -8245,12 +8245,6 @@
 "safety/"
 ]
 },
-"e6ee29af79": {
-"en": "Watch both before you answer the questions: safety first, then how everything works. The captions are in your language.",
-"pages": [
-"onboarding/"
-]
-},
 "e768c0e274": {
 "en": "They also need to put your name in the referral question when they apply.",
 "pages": [
@@ -9112,6 +9106,12 @@
 "en": "Give money securely through <1>PayPal</1> (you can pay by card without a PayPal account), or donate books and school supplies through our <2>donation form</2>, and we'll arrange drop-off or pickup.",
 "pages": [
 "faq/"
+]
+},
+"ff6562d6f3": {
+"en": "Watch both before you answer the questions: safety first, then how everything works. Both have captions.",
+"pages": [
+"onboarding/"
 ]
 },
 "ff66f9e9b2": {
