@@ -319,7 +319,7 @@
         var line = document.createElement("div"); addLinks(line, [["Log it", x.log], ["It didn't happen", x.report]]); box.appendChild(line);
         el("todo").appendChild(box); show_("todoBox");
       });
-      addLinks(el("tools"), [["Open my TFA Board", h.board], ["Change my free times", h.times]]);
+      addLinks(el("tools"), [["Open my TFA Board", h.board], ["Worksheets and reading (Tutor Library)", "https://tutorforall.org/library/"], ["Change my free times", h.times]]);
       if (el("tools").firstChild) show_("toolsBox");
       var v = VIDEOS[h.lang] || VIDEOS.en;
       show_("videosBox");
